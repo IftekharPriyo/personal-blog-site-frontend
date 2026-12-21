@@ -71,7 +71,7 @@ export function ArticleList({ articles }: ArticleListProps) {
       <div className="mt-5 overflow-hidden rounded-xl border border-border bg-card">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] border-collapse text-left text-sm">
-            <thead className="border-b border-border bg-secondary/60 text-xs uppercase tracking-wide text-muted-foreground">
+            <thead className="border-b border-border bg-secondary/60 text-sm text-muted-foreground">
               <tr>
                 <th className="px-5 py-3 font-medium">Article</th>
                 <th className="px-4 py-3 font-medium">Status</th>

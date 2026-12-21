@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BlogArchive } from "@/components/blog/blog-archive";
-import { Container } from "@/components/shared/container";
-import { TypewriterTitle } from "@/components/shared/typewriter-title";
+import { ArticleEntries } from "@/components/blog/article-entries";
+import { BlogPagination } from "@/components/blog/blog-pagination";
+import { BlogTopicList } from "@/components/blog/blog-topic-list";
+import { NotebookPage } from "@/components/shared/notebook-page";
 import { siteConfig } from "@/config/site";
 import { getAllTags, getPostsPage } from "@/lib/blog";
 
@@ -61,33 +62,35 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     notFound();
   }
 
-  const postsPage = await getPostsPage({ page, limit: archivePageSize });
-  const topics = await getAllTags();
+  const [{ posts, pagination }, topics] = await Promise.all([
+    getPostsPage({ page, limit: archivePageSize }),
+    getAllTags(),
+  ]);
 
-  if (postsPage.pagination.totalItems > 0 && postsPage.posts.length === 0) {
+  if (pagination.totalItems > 0 && posts.length === 0) {
     notFound();
   }
 
   return (
-    <Container className="py-12 sm:py-16 lg:py-20">
-      <header className="max-w-3xl">
-        <p className="text-sm font-medium uppercase text-primary">Archive</p>
-        <TypewriterTitle
-          text="Blog archive"
-          className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl"
-        />
-        <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
-          A growing set of practical notes from software engineering, cloud,
-          DevOps, and security work.
+    <NotebookPage>
+      <header>
+        <h1 className="page-title">All notes</h1>
+        <p className="mt-5 max-w-[56ch]">
+          Practical notes from software engineering, cloud, DevOps, and security
+          work, newest first.
         </p>
+        <BlogTopicList topics={topics} />
       </header>
       <div className="mt-12">
-        <BlogArchive
-          posts={postsPage.posts}
-          pagination={postsPage.pagination}
-          topics={topics}
-        />
+        {posts.length > 0 ? (
+          <>
+            <ArticleEntries posts={posts} headingLevel="h2" />
+            <BlogPagination pagination={pagination} />
+          </>
+        ) : (
+          <p>No articles yet. The first one is on its way.</p>
+        )}
       </div>
-    </Container>
+    </NotebookPage>
   );
 }

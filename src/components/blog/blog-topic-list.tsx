@@ -1,10 +1,5 @@
-interface BlogTopic {
-  name: string;
-  count: number;
-}
-
 interface BlogTopicListProps {
-  topics: BlogTopic[];
+  topics: Array<{ name: string; count: number }>;
 }
 
 export function BlogTopicList({ topics }: BlogTopicListProps) {
@@ -13,23 +8,15 @@ export function BlogTopicList({ topics }: BlogTopicListProps) {
   }
 
   return (
-    <aside
-      className="rounded-lg border border-border/75 bg-secondary/70 p-5"
-      aria-labelledby="topics-heading"
-    >
-      <h2 id="topics-heading" className="text-sm font-semibold text-foreground">
-        Topics
-      </h2>
-      <ul className="mt-4 flex flex-wrap gap-2 lg:flex-col">
+    <div className="mt-6 text-[0.9375rem] text-muted-foreground">
+      <h2 className="sr-only">Topics, with the number of articles</h2>
+      <ul className="flex flex-wrap gap-x-5 gap-y-1">
         {topics.map((topic) => (
           <li key={topic.name}>
-            <span className="inline-flex items-center gap-2 rounded-md border border-border/70 bg-card/55 px-2.5 py-1.5 text-sm text-muted-foreground">
-              <span>{topic.name}</span>
-              <span className="text-xs text-primary">{topic.count}</span>
-            </span>
+            {topic.name} ({topic.count})
           </li>
         ))}
       </ul>
-    </aside>
+    </div>
   );
 }

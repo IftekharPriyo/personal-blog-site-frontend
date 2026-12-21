@@ -1,3 +1,5 @@
+> **Replaced by [DESIGN.md](../DESIGN.md).** Kept for history. The colors below are out of date.
+
 # UI Guidelines
 
 ## Visual Identity

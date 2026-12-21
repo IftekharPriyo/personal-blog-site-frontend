@@ -18,7 +18,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 const navigation = [
@@ -58,10 +57,7 @@ export function DashboardShell({ children, admin }: DashboardShellProps) {
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <div className="flex min-h-[5.3rem] items-center justify-between gap-2 border-b border-sidebar-border px-3 py-4 sm:px-5">
         <div className={cn("min-w-0", isSidebarCollapsed && "lg:hidden")}>
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-sidebar-primary">
-            {siteConfig.name}
-          </p>
-          <p className="mt-1.5 text-lg font-semibold">Administration</p>
+          <p className="text-lg font-semibold">Administration</p>
         </div>
         <span
           className={cn(
@@ -199,10 +195,7 @@ export function DashboardShell({ children, admin }: DashboardShellProps) {
 
         <div className="flex items-center justify-between border-b border-border bg-background px-5 py-3 lg:hidden">
           <div>
-            <p className="text-xs uppercase tracking-[0.14em] text-primary">
-              Administration
-            </p>
-            <p className="mt-0.5 text-sm font-medium">{siteConfig.name}</p>
+            <p className="text-sm font-semibold">Administration</p>
           </div>
           <Button
             variant="outline"
@@ -219,7 +212,7 @@ export function DashboardShell({ children, admin }: DashboardShellProps) {
         {isNavigationOpen ? (
           <div className="fixed inset-0 z-50 lg:hidden">
             <button
-              className="absolute inset-0 bg-foreground/30 backdrop-blur-[2px]"
+              className="absolute inset-0 bg-foreground/30"
               aria-label="Close admin navigation"
               onClick={() => setIsNavigationOpen(false)}
             />
