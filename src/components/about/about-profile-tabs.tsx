@@ -10,6 +10,7 @@ import {
   FileText,
   GraduationCap,
   Layers3,
+  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import type { SimpleIcon } from "simple-icons";
@@ -37,9 +38,11 @@ import {
   siPython,
   siReact,
   siRust,
+  siSplunk,
   siTailwindcss,
   siTerraform,
   siTypescript,
+  siWireshark,
 } from "simple-icons";
 import { SocialLinks } from "@/components/about/social-links";
 import { cn } from "@/lib/utils";
@@ -47,13 +50,19 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { id: "about", label: "About", icon: Sparkles },
   { id: "career", label: "Career", icon: BriefcaseBusiness },
-  { id: "education", label: "Education", icon: GraduationCap },
+  { id: "education", label: "Education & Certs", icon: GraduationCap },
   { id: "stack", label: "Tech Stack", icon: Layers3 },
   { id: "resume", label: "Resume", icon: FileText },
   { id: "currently", label: "Currently", icon: Cloud },
 ] as const;
 
 const careerTimeline = [
+  {
+    title: "Senior Frontend Developer",
+    meta: "Fleet Simplify / Kenya / Remote / Part-time / Aug 2026 - Nov 2026",
+    description:
+      "Built new features for internal dashboards and management systems that help teams organise and track day-to-day operations, turning managerial needs into clear dashboard views while working remotely with the team in Kenya.",
+  },
   {
     title: "Software Engineer",
     meta: "Younode, Inc. / Sapporo, Japan / Remote / Oct 2021 - Mar 2026",
@@ -70,16 +79,41 @@ const careerTimeline = [
 
 const educationTimeline = [
   {
-    title: "Master's in Cybersecurity",
-    meta: "Universiti Teknologi Malaysia / Johor Bahru, Malaysia / Starts Oct 2026",
+    title: "Master of Cybersecurity",
+    meta: "Universiti Teknologi Malaysia / Johor Bahru, Malaysia / Oct 2026 - Present",
     description:
-      "A planned deeper move into cybersecurity, cloud security, and security-minded engineering.",
+      "Deepening my knowledge of cybersecurity, cryptography, cloud security, and security-minded engineering.",
+    current: true,
   },
   {
     title: "BSc in Computer Science and Engineering",
     meta: "North South University / Dhaka, Bangladesh / 2017 - 2022",
     description:
       "Built the computer science foundation behind my professional software engineering work.",
+  },
+];
+
+const certifications = [
+  {
+    title: "AWS Certified Solutions Architect – Associate",
+    meta: "Amazon Web Services",
+    description:
+      "Covers designing secure, resilient, high-performing, and cost-optimized architectures on AWS.",
+    credential: {
+      validationNumber: "b4fdfe115dfb47039b4944219fb0c298",
+      url: "https://aws.amazon.com/verification",
+      linkLabel: "Verify with AWS",
+    },
+  },
+  {
+    title: "Introduction to Critical Infrastructure Protection (ICIP)",
+    meta: "OPSWAT Academy / Issued Nov 2026 / Expires Nov 2027",
+    description:
+      "Introductory training in protecting critical infrastructure from cyber threats.",
+    credential: {
+      url: "https://learn.opswatacademy.com/certificate/VHTg-CpqGg",
+      linkLabel: "View certificate",
+    },
   },
 ];
 
@@ -143,6 +177,14 @@ const techStack = [
     ],
   },
   {
+    name: "Security",
+    icon: ShieldCheck,
+    items: [
+      { name: "Wireshark", icon: siWireshark },
+      { name: "Splunk", icon: siSplunk },
+    ],
+  },
+  {
     name: "Additional",
     icon: Sparkles,
     items: [
@@ -156,13 +198,16 @@ const techStack = [
 ];
 
 function BrandIcon({ icon }: { icon: SimpleIcon }) {
+  // Black logos disappear on the dark theme, so they use the text color instead.
+  const isBlack = ["000000", "0A0A0A"].includes(icon.hex);
+
   return (
     <svg
       viewBox="0 0 24 24"
       role="img"
       aria-hidden="true"
-      className="size-6"
-      style={{ color: `#${icon.hex}` }}
+      className="size-6 text-foreground"
+      style={isBlack ? undefined : { color: `#${icon.hex}` }}
     >
       <path fill="currentColor" d={icon.path} />
     </svg>
@@ -191,7 +236,13 @@ function TechIcon({
 function Timeline({
   items,
 }: {
-  items: Array<{ title: string; meta: string; description: string }>;
+  items: Array<{
+    title: string;
+    meta: string;
+    description: string;
+    current?: boolean;
+    credential?: { url: string; linkLabel: string; validationNumber?: string };
+  }>;
 }) {
   return (
     <div className="mt-7 space-y-0">
@@ -208,7 +259,12 @@ function Timeline({
           ) : null}
           <span
             aria-hidden="true"
-            className="absolute left-0 top-2 size-3 rounded-full border border-primary bg-background shadow-[0_0_0_4px_color-mix(in_srgb,var(--primary)_14%,transparent)]"
+            className={cn(
+              "absolute left-0 top-2 size-3 rounded-full",
+              item.current
+                ? "project-status-live-dot bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85),0_0_14px_rgba(52,211,153,0.35)]"
+                : "border border-primary bg-background shadow-[0_0_0_4px_color-mix(in_srgb,var(--primary)_14%,transparent)]",
+            )}
           />
           <h3 className="text-lg font-semibold text-foreground sm:text-xl">
             {item.title}
@@ -219,6 +275,27 @@ function Timeline({
           <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             {item.description}
           </p>
+          {item.credential ? (
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              {item.credential.validationNumber ? (
+                <>
+                  Validation number:{" "}
+                  <span className="break-all font-mono text-foreground">
+                    {item.credential.validationNumber}
+                  </span>
+                  <br />
+                </>
+              ) : null}
+              <a
+                href={item.credential.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline underline-offset-4 transition-colors hover:text-foreground"
+              >
+                {item.credential.linkLabel}
+              </a>
+            </p>
+          ) : null}
         </div>
       ))}
     </div>
@@ -321,42 +398,34 @@ export function AboutProfileTabs() {
                 About
               </p>
               <div className="mt-5 space-y-5 text-base leading-7 text-muted-foreground sm:space-y-6 sm:text-lg sm:leading-8">
+                <p className="font-heading text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+                  If something took me days to understand, I want to help you
+                  understand it in minutes.
+                </p>
                 <p>
                   I am a software engineer with five years of professional
-                  experience building production-grade web, mobile, content
-                  management, and API-driven applications for a Japanese software
-                  company in a remote, cross-functional environment.
+                  experience building production web, mobile, and API-driven
+                  applications for teams in Japan and Kenya. I have taken
+                  features from first idea to live product, then stayed to
+                  maintain, improve, and support them.
                 </p>
                 <p>
-                  I have worked across the full software development lifecycle,
-                  from designing and delivering new features to maintaining,
-                  improving, and supporting live systems.
-                </p>
-                <p>
-                  I enjoy building open-source software, developer tools, and
-                  practical products that solve real problems. I am particularly
-                  interested in creating technology that benefits society, the
-                  developer community, and students who want to learn with greater
-                  confidence.
-                </p>
-                <p>
-                  I am currently expanding my expertise in cloud
-                  infrastructure, DevOps, system design, and cybersecurity
-                  through hands-on projects, independent learning, and technical
-                  writing.
+                  Now I am going deeper into how systems are secured. I am
+                  pursuing a Master of Cybersecurity at Universiti Teknologi
+                  Malaysia while building hands-on experience in secure cloud
+                  infrastructure, cryptography, and system design. I am also an
+                  AWS Certified Solutions Architect – Associate.
                 </p>
                 <p>
                   <span className="text-primary">DevLog</span>{" "}
-                  is where I document that journey. I turn lessons from real
-                  projects into clear, practical articles for students and
-                  early-career developers who want to understand cloud
-                  infrastructure, DevOps, backend architecture, system design,
-                  and security without feeling overwhelmed.
+                  is where I share what I learn along the way. I turn lessons
+                  from real projects into clear, practical articles for students
+                  and early-career developers, without the parts that make tech
+                  feel overwhelming.
                 </p>
-
                 <p className="text-foreground">
-                  If something took me hours or days to understand, my goal is to
-                  help you understand it in a few minutes.
+                  Have a project, an opportunity, or just a question? I would
+                  love to hear from you.
                 </p>
               </div>
               <div className="mt-8 grid gap-6">
@@ -393,6 +462,10 @@ export function AboutProfileTabs() {
                 Institutional education background.
               </h2>
               <Timeline items={educationTimeline} />
+              <h2 className="mt-10 text-xl font-semibold sm:text-2xl">
+                Certifications
+              </h2>
+              <Timeline items={certifications} />
             </div>
           ) : null}
 
@@ -406,7 +479,7 @@ export function AboutProfileTabs() {
               </h2>
               <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
                 My current focus sits around web engineering, backend
-                architecture, cloud infrastructure, DevOps, system design, and
+                architecture, cloud infrastructure, system design, and
                 cybersecurity.
               </p>
               <TechStackGrid />
@@ -441,8 +514,14 @@ export function AboutProfileTabs() {
               </h2>
               <div className="mt-5 space-y-5 text-base leading-7 text-muted-foreground sm:space-y-6 sm:text-lg sm:leading-8">
                 <p>
-                  I am expanding my expertise in Cloud Engineering, Security
-                  practices, and System Design through hands-on projects.
+                  I am pursuing a Master of Cybersecurity at Universiti
+                  Teknologi Malaysia in Johor Bahru, where I am deepening my
+                  knowledge of cybersecurity, cryptography, and cloud security.
+                </p>
+                <p>
+                  Alongside my studies, I am expanding my expertise in cloud
+                  engineering, security practices, and system design through
+                  hands-on projects.
                 </p>
                 <p>
                   I am also building open-source software, developer tools, and
