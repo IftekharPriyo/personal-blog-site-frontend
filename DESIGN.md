@@ -165,9 +165,6 @@ cover text, so the floating version is hidden below 1024 px.
 - Only two things loop: the dot next to "Live" or a current role, and the glowing
   dot that follows the arrows in the homepage sketch to show the direction of the
   loop. One dot at a time, and no other glows.
-- On a page of short sections, one scroll moves to the next section: add
-  `SectionScroll` and mark each section with `data-scroll-section`. Only the homepage
-  uses it. Never use it on articles, lists or forms, where people scroll to read.
 - Content is visible without JavaScript or animation.
 - With `prefers-reduced-motion`, show the finished state.
 
