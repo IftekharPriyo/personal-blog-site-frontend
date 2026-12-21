@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import {
+  Atkinson_Hyperlegible_Next,
+  Inter,
+  JetBrains_Mono,
+  Shantell_Sans,
+  Space_Grotesk,
+  Zilla_Slab,
+} from "next/font/google";
 import { WhoamiMascot } from "@/components/home/whoami-mascot";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -29,6 +36,26 @@ const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
   fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
+});
+
+// Fonts for pages that use the notebook design (see DESIGN.md).
+const zillaSlab = Zilla_Slab({
+  variable: "--font-zilla-slab",
+  subsets: ["latin"],
+  weight: "700",
+  display: "swap",
+});
+
+const atkinson = Atkinson_Hyperlegible_Next({
+  variable: "--font-atkinson",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const shantellSans = Shantell_Sans({
+  variable: "--font-shantell-sans",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 const personId = `${siteConfig.url}/#person`;
@@ -103,7 +130,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable} ${zillaSlab.variable} ${atkinson.variable} ${shantellSans.variable} h-full antialiased`}
     >
       <body
         suppressHydrationWarning

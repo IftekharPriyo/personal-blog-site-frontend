@@ -78,14 +78,17 @@ async function fetchPostsPage({
   };
 }
 
+// The backend rejects page sizes above 24.
+const MAX_PAGE_SIZE = 24;
+
 export const getPostsPage = cache(fetchPostsPage);
 
 export const getAllPosts = cache(async (): Promise<BlogPostMeta[]> => {
-  const firstPage = await fetchPostsPage({ page: 1, limit: 50 });
+  const firstPage = await fetchPostsPage({ page: 1, limit: MAX_PAGE_SIZE });
   const allPosts = [...firstPage.posts];
 
   for (let page = 2; page <= firstPage.pagination.totalPages; page += 1) {
-    const nextPage = await fetchPostsPage({ page, limit: 50 });
+    const nextPage = await fetchPostsPage({ page, limit: MAX_PAGE_SIZE });
     allPosts.push(...nextPage.posts);
   }
 

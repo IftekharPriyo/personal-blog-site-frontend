@@ -5,9 +5,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains-mono);
-  --font-heading: var(--font-space-grotesk);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+  --font-heading: var(--font-display);
+  --color-live: var(--live);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -47,6 +48,10 @@
 }
 
 :root {
+  --font-body: var(--font-inter);
+  --font-code: var(--font-jetbrains-mono);
+  --font-display: var(--font-space-grotesk);
+  --live: #1a7340;
   --background: #fff7ed;
   --foreground: #1c1917;
   --card: #fffcf7;
@@ -85,6 +90,7 @@
 }
 
 .dark {
+  --live: #63d491;
   --background: #11100f;
   --foreground: #f5f1eb;
   --card: #1d1a18;
@@ -377,5 +383,222 @@
 
   70% {
     transform: rotate(0deg) translateY(0);
+  }
+}
+
+/*
+ * Notebook design (see DESIGN.md). Applies to the whole document while a page
+ * that renders data-design="notebook" is open. Once every page has moved, make
+ * these the default tokens and remove the old ones.
+ */
+:root:has([data-design="notebook"]) {
+  --font-body: var(--font-atkinson);
+  --font-display: var(--font-zilla-slab);
+  --background: #f4f6f8;
+  --foreground: #1b2333;
+  --card: #fbfcfd;
+  --card-foreground: #1b2333;
+  --primary: #1f3a8a;
+  --primary-foreground: #f4f6f8;
+  --secondary: #e6eaf0;
+  --secondary-foreground: #1b2333;
+  --muted: #e6eaf0;
+  --muted-foreground: #525c70;
+  --border: #cbd3dd;
+  --input: #6c7890;
+  --ring: #1f3a8a;
+  --radius: 0.25rem;
+  --surface-shadow: none;
+  --highlighter: #ffe45c;
+  --margin-line: #e3a0a0;
+  --grid-line: #dde4ec;
+}
+
+.dark:root:has([data-design="notebook"]) {
+  --background: #1a202e;
+  --foreground: #e8ecf4;
+  --card: #222a3b;
+  --card-foreground: #e8ecf4;
+  --primary: #a9beff;
+  --primary-foreground: #1a202e;
+  --secondary: #2a3347;
+  --secondary-foreground: #e8ecf4;
+  --muted: #2a3347;
+  --muted-foreground: #a9b3c7;
+  --border: #364056;
+  --input: #7483a0;
+  --ring: #a9beff;
+  --margin-line: #8a5560;
+  --grid-line: #2a3347;
+}
+
+:root:has([data-design="notebook"]) .wordmark-caret {
+  display: none;
+}
+
+:root:has([data-design="notebook"]) .whoami-mascot {
+  animation: none;
+}
+
+/* On narrow screens the owl would sit on top of the text. */
+@media (max-width: 63.99rem) {
+  :root:has([data-design="notebook"]) .whoami-mascot {
+    display: none;
+  }
+}
+
+[data-design="notebook"] {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+[data-design="notebook"] :is(h1, h2, h3) {
+  letter-spacing: -0.005em;
+}
+
+[data-design="notebook"] a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* A marker stroke behind the words, a little short of the full line height. */
+.highlight {
+  padding-inline: 0.1em;
+  margin-inline: -0.1em;
+  border-radius: 0.08em 0.2em 0.06em 0.16em;
+  background: linear-gradient(
+    179deg,
+    transparent 11%,
+    var(--highlighter) 11% 88%,
+    transparent 88%
+  );
+  color: #1b2333;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.sketch {
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.sketch path {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sketch text {
+  fill: var(--foreground);
+  font-family: var(--font-shantell-sans);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.sketch .sketch-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.sketch .sketch-quiet {
+  fill: var(--muted-foreground);
+  font-size: 15px;
+}
+
+.sketch-highlight {
+  fill: var(--highlighter);
+  opacity: 0.75;
+}
+
+.notebook-heading {
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.notebook-entry {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.notebook-entry:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.notebook-entry a {
+  text-underline-offset: 0.18em;
+}
+
+.notebook-entry a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.notebook-margin {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+
+.notebook-note {
+  margin-top: 0.75rem;
+  color: var(--primary);
+  font-family: var(--font-shantell-sans);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.notebook-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.notebook-more:hover {
+  color: var(--foreground);
+}
+
+/* With room, dates sit left of a margin line and notes sit on the right. */
+@media (min-width: 64rem) {
+  .notebook-list {
+    background: linear-gradient(var(--margin-line), var(--margin-line)) 9rem 0 /
+      2px 100% no-repeat;
+  }
+
+  .notebook-entry {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr) 15rem;
+  }
+
+  .notebook-margin {
+    flex-direction: column;
+    gap: 0;
+    margin: 0.3rem 0 0;
+  }
+
+  .notebook-main {
+    padding-inline: 1.75rem 2.5rem;
+  }
+
+  .notebook-note {
+    margin-top: 0.2rem;
   }
 }

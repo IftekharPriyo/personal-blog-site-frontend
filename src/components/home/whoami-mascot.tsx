@@ -25,7 +25,6 @@ export function WhoamiMascot() {
         <DotLottieReact
           src="/lottie/whoami-owl.lottie"
           autoplay
-          loop
           className="size-full"
         />
       </span>
