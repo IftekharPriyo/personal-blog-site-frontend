@@ -56,7 +56,7 @@ const career: TimelineItem[] = [
   {
     title: "Software Engineer",
     place: "Younode, Inc., Sapporo, Japan. Remote.",
-    dates: ["Oct 2021 –", "Mar 2026"],
+    dates: ["Sep 2021 –", "Mar 2026"],
     description:
       "Developed and maintained production frontend and backend features for music, content-management, chatbot, and administrative platforms serving Japanese and international clients.",
   },
@@ -91,7 +91,7 @@ const certifications: TimelineItem[] = [
   {
     title: "AWS Certified Solutions Architect – Associate",
     place: "Amazon Web Services",
-    dates: [],
+    dates: ["Issued Dec 2026"],
     description:
       "Covers designing secure, resilient, high-performing, and cost-optimized architectures on AWS.",
     credential: {
