@@ -2,131 +2,101 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Colors, type and spacing rules are documented in DESIGN.md. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-atkinson);
   --font-mono: var(--font-jetbrains-mono);
-  --font-heading: var(--font-space-grotesk);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-heading: var(--font-zilla-slab);
+  --font-hand: var(--font-shantell-sans);
+  --color-live: var(--live);
+  --color-sidebar-ring: var(--ring);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-accent-foreground: var(--foreground);
+  --color-sidebar-accent: var(--muted);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar: var(--card);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-accent: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-secondary: var(--muted);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
+  --color-popover-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-card-foreground: var(--foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.25rem;
 }
 
 :root {
-  --background: #fff7ed;
-  --foreground: #1c1917;
-  --card: #fffcf7;
-  --card-foreground: #1c1917;
-  --popover: #fffcf7;
-  --popover-foreground: #1c1917;
-  --primary: #ea580c;
-  --primary-foreground: #fff7ed;
-  --secondary: #ffedd5;
-  --secondary-foreground: #1c1917;
-  --muted: #fef3e2;
-  --muted-foreground: #57534e;
-  --accent: #dbeafe;
-  --accent-foreground: #1e3a8a;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #ead7c0;
-  --input: #e7c9a8;
-  --ring: #ea580c;
-  --chart-1: #ea580c;
-  --chart-2: #2563eb;
-  --chart-3: #16a34a;
-  --chart-4: #9333ea;
-  --chart-5: #e11d48;
-  --radius: 0.5rem;
-  --sidebar: #fffcf7;
-  --sidebar-foreground: #1c1917;
-  --sidebar-primary: #ea580c;
-  --sidebar-primary-foreground: #fff7ed;
-  --sidebar-accent: #ffedd5;
-  --sidebar-accent-foreground: #1c1917;
-  --sidebar-border: #ead7c0;
-  --sidebar-ring: #ea580c;
-  --surface-shadow:
-    0 14px 36px rgba(120, 53, 15, 0.09),
-    0 1px 0 rgba(120, 53, 15, 0.04);
+  --background: #f4f6f8;
+  --foreground: #1b2333;
+  --card: #fbfcfd;
+  --primary: #1f3a8a;
+  --primary-foreground: #f4f6f8;
+  --muted: #e6eaf0;
+  --muted-foreground: #525c70;
+  --border: #cbd3dd;
+  --input: #6c7890;
+  --ring: #1f3a8a;
+  --live: #1a7340;
+  --destructive: #b42318;
+  --highlighter: #ffe45c;
+  --highlighter-ink: #1b2333;
+  --margin-line: #e3a0a0;
+  --grid-line: #dde4ec;
 }
 
 .dark {
-  --background: #11100f;
-  --foreground: #f5f1eb;
-  --card: #1d1a18;
-  --card-foreground: #f5f1eb;
-  --popover: #1d1a18;
-  --popover-foreground: #f5f1eb;
-  --primary: #fb923c;
-  --primary-foreground: #11100f;
-  --secondary: #29221d;
-  --secondary-foreground: #f5f1eb;
-  --muted: #29221d;
-  --muted-foreground: #c9b8a6;
-  --accent: #172554;
-  --accent-foreground: #bfdbfe;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: #3b3028;
-  --input: #4a3a2f;
-  --ring: #fb923c;
-  --chart-1: #fb923c;
-  --chart-2: #60a5fa;
-  --chart-3: #4ade80;
-  --chart-4: #c084fc;
-  --chart-5: #fb7185;
-  --sidebar: #1d1a18;
-  --sidebar-foreground: #f5f1eb;
-  --sidebar-primary: #fb923c;
-  --sidebar-primary-foreground: #11100f;
-  --sidebar-accent: #29221d;
-  --sidebar-accent-foreground: #f5f1eb;
-  --sidebar-border: #3b3028;
-  --sidebar-ring: #fb923c;
-  --surface-shadow: none;
+  --background: #1a202e;
+  --foreground: #e8ecf4;
+  --card: #222a3b;
+  --primary: #a9beff;
+  --primary-foreground: #1a202e;
+  --muted: #2a3347;
+  --muted-foreground: #a9b3c7;
+  --border: #364056;
+  --input: #7483a0;
+  --ring: #a9beff;
+  --live: #63d491;
+  --destructive: #ff9a8f;
+  --margin-line: #8a5560;
+  --grid-line: #2a3347;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 9rem;
+    scrollbar-gutter: stable;
+  }
+
+  @media (min-width: 40rem) {
+    html {
+      scroll-padding-top: 6rem;
+    }
+  }
+
   body {
     @apply bg-background text-foreground;
-    font-feature-settings: "kern";
-    font-size: 1rem;
     line-height: 1.65;
     text-rendering: optimizeLegibility;
   }
@@ -137,245 +107,426 @@
   h4,
   h5,
   h6 {
-    @apply font-heading;
-    letter-spacing: -0.025em;
+    @apply font-heading font-bold;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
   }
 
   ::selection {
-    @apply bg-primary/25 text-foreground;
-  }
-  html {
-    @apply font-sans;
-    scroll-behavior: smooth;
-    scrollbar-gutter: stable;
+    background: var(--highlighter);
+    color: var(--highlighter-ink);
   }
 
-  [data-scroll-container] {
-    scroll-behavior: smooth;
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Public pages. Admin keeps the denser default text size. */
+  .notebook {
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+  }
+
+  .notebook-heading {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .text-link {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .text-link:hover {
+    color: var(--foreground);
+  }
+
+  /*
+   * A marker stroke behind the words, drawn once from left to right. Layers, top
+   * to bottom: dark text, the stroke, normal text. The top two grow together, so
+   * words stay readable in both themes before the stroke reaches them.
+   */
+  .highlight {
+    --stroke-ink: linear-gradient(var(--highlighter-ink), var(--highlighter-ink));
+    --stroke: linear-gradient(
+      179deg,
+      transparent 15%,
+      var(--highlighter) 15% 97%,
+      transparent 97%
+    );
+    --plain-text: linear-gradient(var(--foreground), var(--foreground));
+    /* Low enough to cover the tails of letters like p and y. */
+    padding: 0 0.1em 0.06em;
+    margin-inline: -0.1em;
+    border-radius: 0.08em 0.2em 0.06em 0.16em;
+    background-image: var(--stroke-ink), var(--stroke), var(--plain-text);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    -webkit-background-clip: text, border-box, text;
+    background-clip: text, border-box, text;
+    -webkit-text-fill-color: transparent;
+    animation: draw-stroke 800ms 350ms cubic-bezier(0.45, 0, 0.25, 1) backwards;
+  }
+
+  .highlight::selection {
+    -webkit-text-fill-color: var(--highlighter-ink);
+  }
+
+  @media (forced-colors: active) {
+    .highlight {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+    }
+  }
+
+  .handwritten {
+    color: var(--primary);
+    font-family: var(--font-shantell-sans);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  /*
+   * Rows with a margin. On phones the parts stack. From 64rem, the margin text
+   * sits left of a line and notes sit on the right.
+   */
+  .notebook-entry {
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .notebook-entry:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .notebook-entry :is(h2, h3) a {
+    text-underline-offset: 0.18em;
+  }
+
+  .notebook-entry :is(h2, h3) a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+
+  .notebook-margin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-bottom: 0.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .notebook-side {
+    margin-top: 0.75rem;
+  }
+
+  @media (min-width: 64rem) {
+    .notebook-ruled {
+      background: linear-gradient(var(--margin-line), var(--margin-line)) 9rem 0 /
+        2px 100% no-repeat;
+    }
+
+    .notebook-entry,
+    .notebook-sheet {
+      display: grid;
+      grid-template-columns: 9rem minmax(0, 1fr) 15rem;
+    }
+
+    .notebook-margin {
+      flex-direction: column;
+      gap: 0;
+      margin: 0.3rem 0 0;
+      padding-right: 1rem;
+    }
+
+    .notebook-main {
+      padding-inline: 1.75rem 2.5rem;
+    }
+
+    .notebook-side {
+      margin-top: 0.2rem;
+    }
+  }
+
+  .live-dot {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--live);
+    animation: live-pulse 1.9s ease-in-out infinite;
+  }
+
+  .sketch {
+    width: 100%;
+    max-width: 24rem;
+    margin-inline: auto;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .sketch path {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sketch text {
+    fill: var(--foreground);
+    font-family: var(--font-shantell-sans);
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  .sketch .sketch-title {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .sketch .sketch-quiet {
+    fill: var(--muted-foreground);
+    font-size: 15px;
+  }
+
+  /*
+   * A glowing dot that travels around the loop, one arrow at a time. Each dot is
+   * a tiny dash with round ends, moved along a copy of the arrow's line. The
+   * keyframes use the first sixth of the cycle, because there are six arrows.
+   */
+  .sketch-dot path {
+    stroke: var(--highlighter);
+    stroke-width: 8;
+    stroke-dasharray: 0.001 2;
+    opacity: 0;
+    animation: follow-arrow 5400ms calc(1200ms + var(--step) * 900ms) linear
+      infinite;
+  }
+
+  .sketch-dot .sketch-dot-glow {
+    stroke-width: 18;
+    filter: blur(3px);
+  }
+
+  .sketch-highlight {
+    fill: var(--highlighter);
+    opacity: 0.75;
+  }
+
+  /* Article text, also used by the admin preview. */
+  .mdx-content {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+
+  .mdx-content > * + * {
+    margin-top: 1.35rem;
+  }
+
+  .mdx-content > h2 {
+    margin-top: 3.25rem;
+    font-size: 1.75rem;
+    line-height: 1.25;
+  }
+
+  .mdx-content > h3 {
+    margin-top: 2.25rem;
+    font-size: 1.375rem;
+    line-height: 1.35;
+  }
+
+  .mdx-content > :is(h2, h3) + * {
+    margin-top: 0.75rem;
+  }
+
+  .mdx-content > :first-child {
+    margin-top: 0;
+  }
+
+  .mdx-content a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .mdx-content a:hover {
+    color: var(--foreground);
+  }
+
+  .mdx-content :is(ul, ol) {
+    padding-left: 1.5rem;
+  }
+
+  .mdx-content ul {
+    list-style: disc;
+  }
+
+  .mdx-content ol {
+    list-style: decimal;
+  }
+
+  .mdx-content li + li {
+    margin-top: 0.5rem;
+  }
+
+  .mdx-content li::marker {
+    color: var(--primary);
+  }
+
+  .mdx-content blockquote {
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--border);
+    color: var(--muted-foreground);
+  }
+
+  .mdx-content hr {
+    margin-block: 3rem;
+  }
+
+  .mdx-content img {
+    width: 100%;
+    height: auto;
+    max-height: 38rem;
+    border: 1px solid var(--border);
+    background: var(--card);
+    object-fit: contain;
+  }
+
+  .mdx-content table {
+    display: block;
+    overflow-x: auto;
+    font-size: 1rem;
+  }
+
+  .mdx-content :is(th, td) {
+    padding: 0.5rem 1.25rem 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .mdx-content :not(pre) > code {
+    padding: 0.1em 0.35em;
+    border-radius: 0.2rem;
+    background: var(--muted);
+    font-size: 0.88em;
+  }
+
+  .mdx-content pre {
+    overflow-x: auto;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    background: var(--card);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  /* rehype-pretty-code writes one color per theme as custom properties. */
+  .mdx-content pre span {
+    color: var(--shiki-light);
+  }
+
+  .dark .mdx-content pre span {
+    color: var(--shiki-dark);
+  }
+
+  /* The theme's comment color is too faint on our dark surface. */
+  .dark .mdx-content pre span[style*="#768390"] {
+    color: var(--muted-foreground);
+  }
+
+  .mdx-callout {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--highlighter);
+    background: var(--card);
+  }
+
+  .mdx-callout > * + * {
+    margin-top: 0.75rem;
+  }
+
+  .mdx-note {
+    padding-left: 1rem;
+    border-left: 3px solid var(--border);
+  }
+
+  .contents-toggle::before {
+    content: "Show";
+  }
+
+  details[open] .contents-toggle::before {
+    content: "Hide";
+  }
+}
+
+@keyframes follow-arrow {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+
+  3%,
+  13.5% {
+    opacity: 1;
+  }
+
+  16.6%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes draw-stroke {
+  from {
+    background-size:
+      0% 100%,
+      0% 100%,
+      100% 100%;
+  }
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 45%, transparent);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--live) 0%, transparent);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html,
-  [data-scroll-container] {
+  html {
     scroll-behavior: auto;
   }
 
-  .animate-fade-in {
+  .highlight,
+  .sketch-dot path,
+  .live-dot {
     animation: none;
-  }
-
-  .animate-section-change {
-    animation: none;
-  }
-
-  .whoami-mascot {
-    animation: none;
-  }
-
-  .hero-kicker-word {
-    animation: none;
-  }
-
-  .wordmark-caret {
-    animation: none;
-  }
-
-  .project-status-cursor,
-  .project-status-hammer,
-  .project-status-live-dot {
-    animation: none;
-  }
-
-}
-
-@layer utilities {
-  .animate-fade-in {
-    animation: fade-in 420ms ease-out both;
-  }
-
-  .animate-section-change {
-    animation: section-change 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .mdx-content {
-    @apply space-y-8 text-base leading-8 text-muted-foreground sm:space-y-9 md:text-[1.0625rem] md:leading-8 lg:space-y-10 lg:text-lg lg:leading-9;
-  }
-
-  .mdx-content a {
-    @apply text-primary underline underline-offset-4 transition-colors hover:text-foreground;
-  }
-
-  .mdx-content strong {
-    @apply font-semibold text-foreground;
-  }
-
-  .mdx-content h2 + p,
-  .mdx-content h3 + p {
-    @apply mt-0;
-  }
-
-  .mdx-content hr {
-    @apply my-12 border-border/65;
-  }
-
-  .mdx-content figure[data-rehype-pretty-code-figure] {
-    @apply my-10 overflow-hidden rounded-lg border border-border/80 bg-secondary/70 shadow-[0_1px_0_rgba(24,21,18,0.035)];
-  }
-
-  .mdx-content figure[data-rehype-pretty-code-figure] pre {
-    @apply overflow-x-auto p-5 text-[0.86rem] leading-7 text-muted-foreground sm:p-6 lg:text-[0.92rem] lg:leading-8;
-  }
-
-  .mdx-content figure[data-rehype-pretty-code-figure] code {
-    @apply border-0 bg-transparent p-0;
-  }
-
-  .mdx-content figure[data-rehype-pretty-code-figure] [data-line] {
-    @apply px-1.5;
-  }
-
-  .mdx-content :not(pre) > code {
-    @apply border-border/70 bg-secondary/80 text-foreground;
-  }
-
-  .typewriter-cursor {
-    display: inline-block;
-    width: 0.12em;
-    height: 1em;
-    margin-left: 0.12em;
-    vertical-align: -0.12em;
-    background: var(--primary);
-    box-shadow: 0 0 8px color-mix(in srgb, var(--primary) 40%, transparent);
-    animation: typewriter-cursor-blink 780ms steps(1, end) infinite;
-  }
-
-  .wordmark-caret {
-    animation: typewriter-cursor-blink 1.1s steps(1, end) infinite;
-  }
-
-  .whoami-mascot {
-    animation: whoami-float 5.8s ease-in-out infinite;
-  }
-
-  .hero-kicker-word {
-    animation: hero-kicker-word 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .project-status-cursor {
-    animation: typewriter-cursor-blink 1.05s steps(1, end) infinite;
-  }
-
-  .project-status-live-dot {
-    animation: project-live-glow 1.9s ease-in-out infinite;
-  }
-
-  .project-status-hammer {
-    transform-box: fill-box;
-    transform-origin: 35% 80%;
-    animation: project-hammer-tap 1.35s ease-in-out infinite;
-  }
-
-  html:not(.dark)
-    :where(article, aside, section, div, figure)[class*="rounded"][class*="border"][class*="bg-card"],
-  html:not(.dark)
-    :where(article, aside, section, div, figure)[class*="rounded"][class*="border"][class*="bg-secondary"] {
-    box-shadow: var(--surface-shadow);
-  }
-
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes section-change {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-    filter: blur(3px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes typewriter-cursor-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes whoami-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-1deg);
-  }
-
-  50% {
-    transform: translateY(-8px) rotate(1deg);
-  }
-}
-
-@keyframes hero-kicker-word {
-  from {
-    opacity: 0;
-    transform: translateY(0.55rem);
-    filter: blur(2px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes project-live-glow {
-  0%,
-  100% {
-    opacity: 0.78;
-    transform: scale(0.9);
-    box-shadow:
-      0 0 6px rgba(52, 211, 153, 0.75),
-      0 0 12px rgba(52, 211, 153, 0.28);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1);
-    box-shadow:
-      0 0 10px rgba(52, 211, 153, 0.95),
-      0 0 20px rgba(52, 211, 153, 0.45);
-  }
-}
-
-@keyframes project-hammer-tap {
-  0%,
-  100% {
-    transform: rotate(0deg) translateY(0);
-  }
-
-  35% {
-    transform: rotate(-18deg) translateY(-1px);
-  }
-
-  55% {
-    transform: rotate(12deg) translateY(1px);
-  }
-
-  70% {
-    transform: rotate(0deg) translateY(0);
   }
 }

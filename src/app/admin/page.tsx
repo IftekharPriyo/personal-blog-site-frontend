@@ -22,11 +22,8 @@ export default async function AdminPage() {
   return (
     <Container className="flex min-h-[calc(100vh-13rem)] items-center justify-center py-12 sm:py-16">
       <section className="w-full max-w-md" aria-labelledby="admin-heading">
-        <p className="text-sm font-medium uppercase text-primary">
-          Private area
-        </p>
-        <h1 id="admin-heading" className="mt-4 text-4xl font-semibold">
-          {admin ? "Admin access" : "Welcome back."}
+        <h1 id="admin-heading" className="page-title">
+          Welcome back.
         </h1>
         <p className="mt-4 leading-7 text-muted-foreground">
           Sign in with your administrator account to continue.

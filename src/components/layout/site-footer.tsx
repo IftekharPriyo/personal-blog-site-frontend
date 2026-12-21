@@ -10,12 +10,12 @@ export function SiteFooter() {
           Copyright {new Date().getFullYear()} {siteConfig.name}. Built for
           writing.
         </p>
-        <nav aria-label="Footer navigation" className="flex gap-4">
+        <nav aria-label="Footer navigation" className="-mx-2 flex">
           {siteConfig.navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="transition-colors hover:text-primary"
+              className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-primary"
             >
               {item.label}
             </Link>

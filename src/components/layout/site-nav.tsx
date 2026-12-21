@@ -35,7 +35,7 @@ export function SiteNav({ variant }: SiteNavProps) {
               href={item.href}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "relative rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+                "relative inline-flex min-h-11 items-center rounded-md px-3 text-base text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
                 "after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform",
                 isActive && "text-foreground after:scale-x-100",
               )}
@@ -59,7 +59,7 @@ export function SiteNav({ variant }: SiteNavProps) {
             href={item.href}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "relative flex-1 rounded-md px-3 py-2 text-center text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+              "relative inline-flex min-h-11 flex-1 items-center justify-center rounded-md px-3 text-base text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
               "after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform",
               isActive && "text-foreground after:scale-x-100",
             )}

@@ -29,11 +29,10 @@ export default async function DashboardPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl animate-fade-in">
+    <div className="mx-auto max-w-6xl">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-medium uppercase text-primary">Overview</p>
-          <h1 className="mt-3 text-3xl font-semibold sm:text-4xl">Editorial dashboard</h1>
+          <h1 className="text-3xl sm:text-4xl">Editorial dashboard</h1>
           <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">
             Live publishing activity, drafts, and recently updated articles.
           </p>
@@ -62,8 +61,7 @@ export default async function DashboardPage() {
       <section className="mt-10" aria-labelledby="recent-articles">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-sm text-primary">Writing activity</p>
-            <h2 id="recent-articles" className="mt-1 text-2xl font-semibold">Recently updated</h2>
+            <h2 id="recent-articles" className="text-2xl">Recently updated</h2>
           </div>
           <Link href="/admin/articles" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
             All articles

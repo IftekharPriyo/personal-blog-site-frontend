@@ -23,6 +23,13 @@ export interface BlogPagination {
   hasPreviousPage: boolean;
 }
 
+export interface ArticleHeading {
+  id: string;
+  text: string;
+  level: 2 | 3;
+}
+
 export interface BlogPost extends BlogPostMeta {
+  headings: ArticleHeading[];
   content: React.ReactNode;
 }

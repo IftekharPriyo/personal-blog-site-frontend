@@ -9,11 +9,10 @@ export default async function ArticlesPage() {
   const articles = await getAdminArticles();
 
   return (
-    <div className="mx-auto max-w-6xl animate-fade-in">
+    <div className="mx-auto max-w-6xl">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-medium uppercase text-primary">Content</p>
-          <h1 className="mt-3 text-3xl font-semibold sm:text-4xl">Articles</h1>
+          <h1 className="text-3xl sm:text-4xl">Articles</h1>
           <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">
             Review drafts, published writing, and archived work in one place.
           </p>

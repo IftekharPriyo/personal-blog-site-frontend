@@ -21,6 +21,7 @@ import {
   LoaderCircle,
   Pencil,
   Quote,
+  StickyNote,
 } from "lucide-react";
 import { mdxComponents } from "@/components/blog/mdx-components";
 import { Button } from "@/components/ui/button";
@@ -146,6 +147,7 @@ export function MdxEditor({ defaultValue = "" }: MdxEditorProps) {
     { label: "Quote", icon: Quote, before: "> ", after: "", placeholder: "Quote" },
     { label: "Code block", icon: Code2, before: "```js\n", after: "\n```", placeholder: "const example = true;" },
     { label: "Callout", icon: Info, before: "<Callout>\n\n", after: "\n\n</Callout>", placeholder: "Important information" },
+    { label: "Margin note", icon: StickyNote, before: "<Note>\n\n", after: "\n\n</Note>", placeholder: "A short aside" },
   ];
 
   useEffect(() => {

@@ -52,9 +52,9 @@ export function SocialLinks() {
               rel="noopener noreferrer me"
               aria-label={`Visit ${label}`}
               title={label}
-              className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="inline-flex size-11 items-center justify-center rounded-md border border-input text-primary transition-colors hover:bg-muted"
             >
-              <Icon aria-hidden="true" className="size-[18px]" />
+              <Icon aria-hidden="true" className="size-5" />
             </a>
           </li>
         ))}

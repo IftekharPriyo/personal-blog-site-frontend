@@ -5,8 +5,9 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
 import remarkGfm from "remark-gfm";
 import { mdxComponents } from "@/components/blog/mdx-components";
+import { rehypeArticleHeadings } from "@/lib/article-headings";
 import { getBackendUrl } from "@/lib/auth";
-import type { BlogPagination, BlogPost, BlogPostMeta } from "@/types/post";
+import type { ArticleHeading, BlogPagination, BlogPost, BlogPostMeta } from "@/types/post";
 
 interface ApiPost {
   title: string;
@@ -78,35 +79,21 @@ async function fetchPostsPage({
   };
 }
 
+// The backend rejects page sizes above 24.
+const MAX_PAGE_SIZE = 24;
+
 export const getPostsPage = cache(fetchPostsPage);
 
 export const getAllPosts = cache(async (): Promise<BlogPostMeta[]> => {
-  const firstPage = await fetchPostsPage({ page: 1, limit: 50 });
+  const firstPage = await fetchPostsPage({ page: 1, limit: MAX_PAGE_SIZE });
   const allPosts = [...firstPage.posts];
 
   for (let page = 2; page <= firstPage.pagination.totalPages; page += 1) {
-    const nextPage = await fetchPostsPage({ page, limit: 50 });
+    const nextPage = await fetchPostsPage({ page, limit: MAX_PAGE_SIZE });
     allPosts.push(...nextPage.posts);
   }
 
   return allPosts;
-});
-
-export const getFeaturedPost = cache(async () => {
-  const page = await fetchPostsPage({ page: 1, limit: 1, featured: true });
-  return page.posts[0] ?? null;
-});
-
-export const getLatestPosts = cache(async (limit = 3) => {
-  const page = await fetchPostsPage({ page: 1, limit: limit + 1 });
-  const posts = page.posts;
-  const featuredPost = await getFeaturedPost();
-  const postsWithoutFeatured = featuredPost
-    ? posts.filter((post) => post.slug !== featuredPost.slug)
-    : posts;
-  const candidates = postsWithoutFeatured.length > 0 ? postsWithoutFeatured : posts;
-
-  return candidates.slice(0, limit);
 });
 
 export const getAllTags = cache(async () => {
@@ -134,6 +121,7 @@ export const getPostBySlug = cache(
     const data = (await response.json()) as { post: ApiPost };
     if (typeof data.post.content !== "string") return null;
 
+    const headings: ArticleHeading[] = [];
     const mdx = await compileMDX({
       source: data.post.content,
       components: mdxComponents,
@@ -141,6 +129,7 @@ export const getPostBySlug = cache(
         mdxOptions: {
           remarkPlugins: [remarkGfm],
           rehypePlugins: [
+            [rehypeArticleHeadings, { headings }],
             [
               rehypePrettyCode,
               {
@@ -153,6 +142,6 @@ export const getPostBySlug = cache(
       },
     });
 
-    return { ...toPostMeta(data.post), content: mdx.content };
+    return { ...toPostMeta(data.post), content: mdx.content, headings };
   },
 );

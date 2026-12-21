@@ -36,7 +36,7 @@ export function BlogPagination({ pagination }: BlogPaginationProps) {
         aria-disabled={!pagination.hasPreviousPage}
         tabIndex={pagination.hasPreviousPage ? undefined : -1}
         className={cn(
-          buttonVariants({ variant: "outline", size: "icon" }),
+          buttonVariants({ variant: "outline", size: "icon", className: "size-11 text-base" }),
           !pagination.hasPreviousPage && "pointer-events-none opacity-45",
         )}
       >
@@ -48,7 +48,7 @@ export function BlogPagination({ pagination }: BlogPaginationProps) {
         <>
           <Link
             href="/blog"
-            className={buttonVariants({ variant: "ghost", size: "icon" })}
+            className={buttonVariants({ variant: "ghost", size: "icon", className: "size-11 text-base" })}
           >
             1
           </Link>
@@ -70,6 +70,7 @@ export function BlogPagination({ pagination }: BlogPaginationProps) {
               buttonVariants({
                 variant: isCurrentPage ? "default" : "ghost",
                 size: "icon",
+                className: "size-11 text-base",
               }),
               "font-semibold",
             )}
@@ -86,7 +87,7 @@ export function BlogPagination({ pagination }: BlogPaginationProps) {
           ) : null}
           <Link
             href={getPageHref(pagination.totalPages)}
-            className={buttonVariants({ variant: "ghost", size: "icon" })}
+            className={buttonVariants({ variant: "ghost", size: "icon", className: "size-11 text-base" })}
           >
             {pagination.totalPages}
           </Link>
@@ -98,7 +99,7 @@ export function BlogPagination({ pagination }: BlogPaginationProps) {
         aria-disabled={!pagination.hasNextPage}
         tabIndex={pagination.hasNextPage ? undefined : -1}
         className={cn(
-          buttonVariants({ variant: "outline", size: "icon" }),
+          buttonVariants({ variant: "outline", size: "icon", className: "size-11 text-base" }),
           !pagination.hasNextPage && "pointer-events-none opacity-45",
         )}
       >
