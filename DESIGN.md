@@ -3,9 +3,8 @@
 The source of truth for how DevLog looks, reads and moves. If code and this file
 disagree, fix one of them in the same pull request.
 
-**Status:** the homepage uses this design. The other pages still use the previous
-look (near-black, orange, Space Grotesk and Inter) and move over one at a time.
-See [Migration](#migration).
+**Status:** every page uses this design. Article covers made before it still have
+the old look. See [Article covers](#article-covers).
 
 ## The idea
 
@@ -65,8 +64,8 @@ Use the token names, never raw hex values, in components.
 |---|---|---|---|
 | Display | `clamp(2.5rem, 6vw, 4.5rem)` | 1.08 | Homepage headline only |
 | H1 | `clamp(2rem, 4vw, 3rem)` | 1.1 | Article and page titles |
-| H2 | `2rem` | 1.2 | Sections |
-| H3 | `1.5rem` | 1.35 | Subsections, article titles in lists |
+| H2 | `2rem`, `1.75rem` in articles | 1.2 | Sections |
+| H3 | `1.5rem`, `1.375rem` in articles | 1.35 | Subsections, titles in lists |
 | Body | `1.125rem` | 1.7 | Reading text |
 | Small | `0.9375rem` | 1.5 | Dates, captions |
 
@@ -83,9 +82,28 @@ Use the token names, never raw hex values, in components.
 - Corner radius: 4 px on controls and code blocks, 0 on images and rows.
 - No drop shadows, except on menus and dialogs that float over content.
 - Design at 375 px wide first. The page must never scroll sideways.
-- Touch targets are at least 44 by 44 px.
+- Touch targets are at least 44 by 44 px. Links inside sentences and the admin
+  tools, which are used on a computer, may be smaller.
+
+**Homepage.** The headline, the sketch, the three newest articles and a link to the
+rest. Projects have their own page. Keep it this short.
 
 ## Components
+
+Reuse these before writing anything new. Styles live in `src/app/globals.css`.
+
+| Need | Use |
+|---|---|
+| Public page wrapper | `NotebookPage` |
+| List of articles | `ArticleEntries` |
+| Any other list with a margin | `.notebook-ruled` on the list, `.notebook-entry` on rows, then `.notebook-margin`, `.notebook-main`, `.notebook-side` |
+| One long page with a margin | `.notebook-sheet .notebook-ruled` with the same three parts |
+| Page title, section title | `.page-title`, `.notebook-heading` |
+| Menu that shows one section at a time | `AboutSections`. The active item is bold and underlined |
+| Link in text | `.text-link` |
+| Marker stroke, handwriting | `.highlight`, `.handwritten` |
+| Live or current | `ProjectStatusBadge`, or `.live-dot` with a word |
+| Article text | `.mdx-content`. Style plain elements there, not in `mdx-components.tsx` |
 
 **Entry.** A row with the date and reading time in the left margin, the title and
 summary in the middle, and an optional note on the right. From 1024 px a margin
@@ -93,15 +111,26 @@ line runs beside the dates. On phones the parts stack. The title is the link. No
 thumbnail, tag pills or arrow icon.
 
 **Margin note.** One short handwritten aside that helps the reader choose or
-understand. Homepage notes live in `src/config/notebook.ts`, keyed by article
+understand. List and article-header notes live in `src/config/notebook.ts`, keyed by article
 slug. A new article appears without one until a note is added. Notes that describe
 Iftekhar's own experience ("this took me two days") must come from Iftekhar.
+
+Inside an article, write `<Note>…</Note>` (the "Margin note" button in the editor).
+It sits between paragraphs. The right side belongs to the contents.
+
+**Contents.** Articles with three or more headings get a list of them, made from the
+text by `rehypeArticleHeadings`. On wide screens it stays on the right and marks the
+part being read. On smaller ones it folds out above the text. Write headings that
+make sense on their own, because readers see them there first.
+
+**Callout.** `<Callout>…</Callout>` in an article, for something the reader must not
+miss. At most one or two per article.
 
 **Sketch.** See Images and covers. The homepage sketch shows what Iftekhar does in
 general, so it doesn't depend on which articles are listed.
 
-**Project.** The name, one sentence on what it does, and its status in words. On
-the projects page, add a real screenshot or recording.
+**Project.** The name, one sentence on what it does, its status in words and its
+logo. A real screenshot or recording is better when there is one.
 
 **Status.** A word, in the live color only for "Live" or a current role.
 
@@ -131,7 +160,14 @@ cover text, so the floating version is hidden below 1024 px.
 ## Motion
 
 - Only respond to the visitor: 120 to 180 ms, color or opacity.
-- Nothing loops, except a dot next to "Live".
+- One exception: the marker stroke (`.highlight`) draws itself once, left to right,
+  when it appears. Nothing else animates in.
+- Only two things loop: the dot next to "Live" or a current role, and the glowing
+  dot that follows the arrows in the homepage sketch to show the direction of the
+  loop. One dot at a time, and no other glows.
+- On a page of short sections, one scroll moves to the next section: add
+  `SectionScroll` and mark each section with `data-scroll-section`. Only the homepage
+  uses it. Never use it on articles, lists or forms, where people scroll to read.
 - Content is visible without JavaScript or animation.
 - With `prefers-reduced-motion`, show the finished state.
 
@@ -146,7 +182,7 @@ cover text, so the floating version is hidden below 1024 px.
 
 ## Not in this design
 
-Remove these when you touch a page that still has them:
+Don't bring these back:
 
 - a small colored label above a heading
 - typewriter titles, rotating words, blinking cursors
@@ -154,20 +190,12 @@ Remove these when you touch a page that still has them:
 - near-black with a single orange accent
 - gradients, glows, glass effects, hover zoom
 
-## Migration
+## Article covers
 
-- [x] Tokens and fonts in `src/app/globals.css` and `src/app/layout.tsx`
-- [x] Homepage
-- [ ] Article page
-- [ ] Blog archive
-- [ ] Projects
-- [ ] About
-- [ ] Article covers
-- [ ] Admin (tokens only)
-
-To move a page, wrap its content in `<div data-design="notebook">`. That switches the
-whole document, header and footer included, to the new tokens while the page is
-open. With the last page, make them the defaults and delete the old ones.
+Existing covers are generated 3D art from before this design. They still show at
+the top of their article and in link previews, but not in lists. Replace them with
+sketches when an article is next updated. New articles start with a sketch cover,
+or none.
 
 ## Changing this system
 

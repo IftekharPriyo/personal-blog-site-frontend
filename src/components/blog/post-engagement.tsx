@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Eye, Heart } from "lucide-react";
+import { Heart } from "lucide-react";
 
 interface PostEngagementProps {
   initialLoveCount: number;
@@ -132,37 +132,29 @@ export function PostEngagement({
     }
   }
 
-  const viewLabel = `${numberFormatter.format(viewCount)} unique ${
-    viewCount === 1 ? "reader" : "readers"
-  }`;
   const loveLabel = loved ? "Remove your love from this article" : "Love this article";
 
   return (
-    <footer className="mt-14 flex items-center justify-between border-t border-border pt-6">
+    <div className="flex flex-wrap items-center gap-x-6 text-base">
       <button
         type="button"
-        className="flex items-center gap-2 rounded-md text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary transition-colors duration-150 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60"
         aria-label={loveLabel}
         aria-pressed={loved}
         disabled={!loveStatusLoaded || lovePending}
         onClick={toggleLove}
       >
         <Heart
-          className={`size-4 transition-colors ${
-            loved ? "fill-primary text-primary" : "text-primary/80"
-          }`}
+          className={loved ? "size-5 fill-current" : "size-5"}
           aria-hidden="true"
         />
-        <span aria-live="polite">{numberFormatter.format(loveCount)}</span>
+        {loved ? "Loved" : "Love this"}
       </button>
-      <p
-        className="flex items-center gap-2 text-sm font-medium text-muted-foreground"
-        aria-label={viewLabel}
-        aria-live="polite"
-      >
-        <Eye className="size-4 text-primary/80" aria-hidden="true" />
-        <span>{numberFormatter.format(viewCount)}</span>
+      <p className="text-muted-foreground" aria-live="polite">
+        {numberFormatter.format(loveCount)} {loveCount === 1 ? "love" : "loves"},{" "}
+        {numberFormatter.format(viewCount)}{" "}
+        {viewCount === 1 ? "reader" : "readers"}
       </p>
-    </footer>
+    </div>
   );
 }

@@ -1,35 +1,18 @@
 import type { Metadata } from "next";
 import {
   Atkinson_Hyperlegible_Next,
-  Inter,
   JetBrains_Mono,
   Shantell_Sans,
-  Space_Grotesk,
   Zilla_Slab,
 } from "next/font/google";
 import { WhoamiMascot } from "@/components/home/whoami-mascot";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { PageTransition } from "@/components/layout/page-transition";
 import { RouteScrollManager } from "@/components/layout/route-scroll-manager";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { JsonLd } from "@/components/shared/json-ld";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-  fallback: ["system-ui", "sans-serif"],
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-  fallback: ["Inter", "system-ui", "sans-serif"],
-});
 
 const jetBrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
@@ -38,7 +21,6 @@ const jetBrainsMono = JetBrains_Mono({
   fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
 });
 
-// Fonts for pages that use the notebook design (see DESIGN.md).
 const zillaSlab = Zilla_Slab({
   variable: "--font-zilla-slab",
   subsets: ["latin"],
@@ -130,7 +112,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable} ${zillaSlab.variable} ${atkinson.variable} ${shantellSans.variable} h-full antialiased`}
+      className={`${jetBrainsMono.variable} ${zillaSlab.variable} ${atkinson.variable} ${shantellSans.variable} h-full antialiased`}
     >
       <body
         suppressHydrationWarning
@@ -146,9 +128,7 @@ export default function RootLayout({
           <RouteScrollManager />
           <div className="flex min-h-screen flex-col">
             <SiteHeader />
-            <main className="flex-1">
-              <PageTransition>{children}</PageTransition>
-            </main>
+            <main className="flex-1">{children}</main>
             <SiteFooter />
           </div>
           <WhoamiMascot />

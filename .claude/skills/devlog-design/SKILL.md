@@ -11,16 +11,15 @@ apply them.
 ## Before you start
 
 1. Read `DESIGN.md` in full.
-2. Check its Migration list. On a page that hasn't moved yet, small fixes follow
-   that page's current look. Only a redesign task moves it to the new one.
-3. Read the existing component and reuse what is there. Shared pieces live in
-   `src/components/ui`, `src/components/shared` and `src/components/layout`.
-4. Follow `AGENTS.md` on reading the bundled Next.js docs before writing code.
+2. Check its Components table and reuse what is there. Look at a finished page that
+   is close to what you need: `/blog` for lists, `/blog/[slug]` for long text,
+   `/about` for sections behind a menu.
+3. Follow `AGENTS.md` on reading the bundled Next.js docs before writing code.
 
 ## While you work
 
 - Decide what the page's one loud thing is. Keep the rest quiet.
-- Use tokens. If a value is missing, add it to `DESIGN.md` first.
+- Use tokens and the existing classes. If a value is missing, add it to `DESIGN.md` first.
 - Prefer server components. Use a client component only for real interaction.
 - Use real content. Never invent projects, numbers or credentials.
 
@@ -35,8 +34,11 @@ Look at the result in a browser. Passing lint is not a design check.
 - [ ] Long titles, missing cover image and empty lists still look right
 - [ ] Nothing from "Not in this design" was added
 - [ ] `pnpm lint` and `pnpm exec tsc --noEmit` pass
-- [ ] Migration list updated if a page moved
+- [ ] `DESIGN.md` updated if a rule or shared component changed
 
 Opening an article page in a browser records a view. If the local backend is
 connected to the live database, block `/api/posts/*/view` or use the local
 database when taking screenshots.
+
+If a change to `globals.css` doesn't show up in the dev server, save the file again
+or check it in a production build before looking for a bug.

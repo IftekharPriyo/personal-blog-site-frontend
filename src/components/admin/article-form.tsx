@@ -416,8 +416,8 @@ export function ArticleForm({
                 <span>
                   <span className="block font-medium">Feature this article</span>
                   <span className="mt-1 block text-xs leading-5 text-muted-foreground">
-                    Featured published articles are eligible for the Start here
-                    section. The newest featured article appears there.
+                    Saved with the article. The current site design has no featured
+                    section, so this changes nothing for readers.
                   </span>
                 </span>
               </label>
