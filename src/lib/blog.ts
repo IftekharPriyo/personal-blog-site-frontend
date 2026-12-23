@@ -1,6 +1,5 @@
 import "server-only";
 
-import { revalidatePath, revalidateTag } from "next/cache";
 import { cache } from "react";
 import { compileMDX } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
@@ -47,29 +46,15 @@ function toPostMeta(post: ApiPost): BlogPostMeta {
   };
 }
 
-/** Tag on every cached request for public post data. Saving an article clears it. */
-const POSTS_CACHE_TAG = "posts";
-
 /**
- * Cached post data is also refreshed after this many seconds. When several
- * server instances run, saving an article only clears the cache on one of
- * them, so this sets how long the others can show the old version.
+ * Post data is always read fresh. Pages are cached by the CDN in front of the
+ * site instead: one shared cache, while each server copy would keep its own
+ * and only the copy that handled a save would clear it.
  */
-const POSTS_REVALIDATE_SECONDS = 300;
+const freshPostsRequest = { cache: "no-store" } as const;
 
-const cachedPostsRequest = {
-  next: { revalidate: POSTS_REVALIDATE_SECONDS, tags: [POSTS_CACHE_TAG] },
-};
-
-/**
- * Shows an admin change to readers right away, not after the cache expires.
- * Saved pages do not keep the tags of the data they fetched, so every page is
- * also cleared by path. Each one is rebuilt on its next visit. Then the CDN
- * in front of the site drops its copies too.
- */
+/** Shows an admin change to readers right away, not after the cache expires. */
 export async function refreshPostPages() {
-  revalidateTag(POSTS_CACHE_TAG, { expire: 0 });
-  revalidatePath("/", "layout");
   await clearCdnCache();
 }
 
@@ -93,7 +78,7 @@ async function fetchPostsPage({
 
   const response = await fetch(
     `${getBackendUrl()}/api/posts?${params}`,
-    cachedPostsRequest,
+    freshPostsRequest,
   );
   if (!response.ok) throw new Error("Unable to load published posts");
 
@@ -128,7 +113,7 @@ export const getAllPosts = cache(async (): Promise<BlogPostMeta[]> => {
 export const getAllTags = cache(async () => {
   const response = await fetch(
     `${getBackendUrl()}/api/posts/topics`,
-    cachedPostsRequest,
+    freshPostsRequest,
   );
   if (!response.ok) throw new Error("Unable to load published topics");
 
@@ -143,7 +128,7 @@ export const getPostBySlug = cache(
   async (slug: string): Promise<BlogPost | null> => {
     const response = await fetch(
       `${getBackendUrl()}/api/posts/${encodeURIComponent(slug)}`,
-      cachedPostsRequest,
+      freshPostsRequest,
     );
     if (response.status === 404) return null;
     if (!response.ok) throw new Error("Unable to load the published post");
