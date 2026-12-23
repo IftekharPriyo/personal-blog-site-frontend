@@ -35,7 +35,7 @@ export async function PUT(request: Request, { params }: RouteContext) {
       },
     );
 
-    if (upstream.ok) refreshPostPages();
+    if (upstream.ok) await refreshPostPages();
 
     return new Response(await upstream.text(), {
       status: upstream.status,
