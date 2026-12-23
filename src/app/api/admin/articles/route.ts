@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { getBackendUrl } from "@/lib/auth";
+import { refreshPostPages } from "@/lib/blog";
 
 export async function POST(request: Request) {
   const token = (await cookies()).get("jwt")?.value;
@@ -24,6 +25,8 @@ export async function POST(request: Request) {
       body: JSON.stringify(body),
       cache: "no-store",
     });
+
+    if (upstream.ok) refreshPostPages();
 
     return new Response(await upstream.text(), {
       status: upstream.status,

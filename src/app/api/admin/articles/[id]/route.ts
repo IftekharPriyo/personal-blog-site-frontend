@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { getBackendUrl } from "@/lib/auth";
+import { refreshPostPages } from "@/lib/blog";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -33,6 +34,8 @@ export async function PUT(request: Request, { params }: RouteContext) {
         cache: "no-store",
       },
     );
+
+    if (upstream.ok) refreshPostPages();
 
     return new Response(await upstream.text(), {
       status: upstream.status,

@@ -1,5 +1,6 @@
 import "server-only";
 
+import { revalidatePath, revalidateTag } from "next/cache";
 import { cache } from "react";
 import { compileMDX } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
@@ -45,6 +46,30 @@ function toPostMeta(post: ApiPost): BlogPostMeta {
   };
 }
 
+/** Tag on every cached request for public post data. Saving an article clears it. */
+const POSTS_CACHE_TAG = "posts";
+
+/**
+ * Cached post data is also refreshed after this many seconds. When several
+ * server instances run, saving an article only clears the cache on one of
+ * them, so this sets how long the others can show the old version.
+ */
+const POSTS_REVALIDATE_SECONDS = 300;
+
+const cachedPostsRequest = {
+  next: { revalidate: POSTS_REVALIDATE_SECONDS, tags: [POSTS_CACHE_TAG] },
+};
+
+/**
+ * Shows an admin change to readers right away, not after the cache expires.
+ * Saved pages do not keep the tags of the data they fetched, so every page is
+ * also cleared by path. Each one is rebuilt on its next visit.
+ */
+export function refreshPostPages() {
+  revalidateTag(POSTS_CACHE_TAG, { expire: 0 });
+  revalidatePath("/", "layout");
+}
+
 async function fetchPostsPage({
   page = 1,
   limit = 10,
@@ -63,9 +88,10 @@ async function fetchPostsPage({
     params.set("featured", String(featured));
   }
 
-  const response = await fetch(`${getBackendUrl()}/api/posts?${params}`, {
-    cache: "no-store",
-  });
+  const response = await fetch(
+    `${getBackendUrl()}/api/posts?${params}`,
+    cachedPostsRequest,
+  );
   if (!response.ok) throw new Error("Unable to load published posts");
 
   const data = (await response.json()) as {
@@ -97,9 +123,10 @@ export const getAllPosts = cache(async (): Promise<BlogPostMeta[]> => {
 });
 
 export const getAllTags = cache(async () => {
-  const response = await fetch(`${getBackendUrl()}/api/posts/topics`, {
-    cache: "no-store",
-  });
+  const response = await fetch(
+    `${getBackendUrl()}/api/posts/topics`,
+    cachedPostsRequest,
+  );
   if (!response.ok) throw new Error("Unable to load published topics");
 
   const data = (await response.json()) as {
@@ -113,7 +140,7 @@ export const getPostBySlug = cache(
   async (slug: string): Promise<BlogPost | null> => {
     const response = await fetch(
       `${getBackendUrl()}/api/posts/${encodeURIComponent(slug)}`,
-      { cache: "no-store" },
+      cachedPostsRequest,
     );
     if (response.status === 404) return null;
     if (!response.ok) throw new Error("Unable to load the published post");
