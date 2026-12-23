@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       cache: "no-store",
     });
 
-    if (upstream.ok) refreshPostPages();
+    if (upstream.ok) await refreshPostPages();
 
     return new Response(await upstream.text(), {
       status: upstream.status,

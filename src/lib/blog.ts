@@ -8,6 +8,7 @@ import remarkGfm from "remark-gfm";
 import { mdxComponents } from "@/components/blog/mdx-components";
 import { rehypeArticleHeadings } from "@/lib/article-headings";
 import { getBackendUrl } from "@/lib/auth";
+import { clearCdnCache } from "@/lib/cdn";
 import type { ArticleHeading, BlogPagination, BlogPost, BlogPostMeta } from "@/types/post";
 
 interface ApiPost {
@@ -63,11 +64,13 @@ const cachedPostsRequest = {
 /**
  * Shows an admin change to readers right away, not after the cache expires.
  * Saved pages do not keep the tags of the data they fetched, so every page is
- * also cleared by path. Each one is rebuilt on its next visit.
+ * also cleared by path. Each one is rebuilt on its next visit. Then the CDN
+ * in front of the site drops its copies too.
  */
-export function refreshPostPages() {
+export async function refreshPostPages() {
   revalidateTag(POSTS_CACHE_TAG, { expire: 0 });
   revalidatePath("/", "layout");
+  await clearCdnCache();
 }
 
 async function fetchPostsPage({

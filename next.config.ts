@@ -5,6 +5,8 @@ const ngrokDevOrigin = process.env.NGROK_DEV_ORIGIN
   : undefined;
 
 const nextConfig: NextConfig = {
+  // A self-contained server in .next/standalone, which the Lambda image runs.
+  output: "standalone",
   allowedDevOrigins: ngrokDevOrigin ? [ngrokDevOrigin] : [],
 };
 
