@@ -29,11 +29,6 @@ function getCoverImageUrl(coverImage: string) {
   return new URL(coverImage, siteConfig.url).toString();
 }
 
-/** Build each article on its first visit, then serve it from the cache. */
-export function generateStaticParams() {
-  return [];
-}
-
 export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {

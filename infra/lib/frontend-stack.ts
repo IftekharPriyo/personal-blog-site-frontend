@@ -19,8 +19,8 @@ export interface FrontendStackProps extends StackProps {
   distributionIdParameter: string;
 }
 
-/** How long CloudFront keeps a page at most. Admin saves clear it sooner. */
-const MAX_PAGE_CACHE = Duration.minutes(5);
+/** How long CloudFront keeps a page. Admin saves clear it sooner. */
+const PAGE_CACHE = Duration.minutes(5);
 
 const imageFolder = path.join(import.meta.dirname, "../.image");
 
@@ -68,15 +68,19 @@ export class FrontendStack extends Stack {
       autoDeleteObjects: true,
     });
 
-    // Pages are cached for at most MAX_PAGE_CACHE. Next.js returns different
-    // content for the same address depending on these headers and the _rsc
-    // query parameter (full page or navigation data), so they are part of
-    // the cache key. Cookies are not: public pages are the same for everyone.
+    // CloudFront is the only cache for pages: the site renders them fresh,
+    // and each Lambda copy would otherwise keep its own cache. Every page is
+    // kept for PAGE_CACHE, even when Next.js marks it as not cacheable (a
+    // minimum TTL overrides that), and admin saves clear it.
+    // Next.js returns different content for the same address depending on
+    // these headers and the _rsc query parameter (full page or navigation
+    // data), so they are part of the cache key. Cookies are not: public pages
+    // are the same for everyone.
     const pageCache = new cloudfront.CachePolicy(this, "PageCache", {
-      comment: "DevLog pages: Next.js cache headers, at most 5 minutes",
-      minTtl: Duration.seconds(0),
-      defaultTtl: Duration.seconds(0),
-      maxTtl: MAX_PAGE_CACHE,
+      comment: "DevLog pages: 5 minutes, cleared on admin saves",
+      minTtl: PAGE_CACHE,
+      defaultTtl: PAGE_CACHE,
+      maxTtl: PAGE_CACHE,
       queryStringBehavior: cloudfront.CacheQueryStringBehavior.all(),
       headerBehavior: cloudfront.CacheHeaderBehavior.allowList(
         "rsc",
