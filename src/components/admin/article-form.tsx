@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { MdxEditor } from "@/components/admin/mdx-editor";
 import { waitForImage } from "@/lib/image-readiness";
 import type { AdminArticle, AdminOption, ArticleRequestBody, ArticleStatus } from "@/types/admin";
+import { uploadImage } from "@/lib/upload-image";
 
 interface ArticleFormProps {
   article?: AdminArticle;
@@ -123,28 +124,18 @@ export function ArticleForm({
       return;
     }
 
-    const uploadData = new FormData();
-    uploadData.append("image", coverFile);
-
     setIsUploadingCover(true);
     setIsCoverProcessing(false);
     setCoverPreviewError("");
     try {
-      const response = await fetch("/api/admin/uploads/cover-image", {
-        method: "POST",
-        body: uploadData,
-      });
-      const data = (await response.json()) as { message?: string; url?: string };
+      const upload = await uploadImage(coverFile, "cover");
 
-      if (!response.ok || !data.url) {
-        setMessage({
-          type: "error",
-          text: data.message || "Unable to upload cover image.",
-        });
+      if (!upload.ok) {
+        setMessage({ type: "error", text: upload.message });
         return;
       }
 
-      setCoverImage(data.url);
+      setCoverImage(upload.url);
       setCoverPreviewUrl("");
       setIsCoverProcessing(true);
       setMessage({
@@ -153,7 +144,7 @@ export function ArticleForm({
       });
 
       try {
-        const previewUrl = await waitForImage(data.url);
+        const previewUrl = await waitForImage(upload.url);
         setCoverPreviewUrl(previewUrl);
         setMessage({
           type: "success",

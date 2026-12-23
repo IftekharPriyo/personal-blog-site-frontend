@@ -1,31 +1,28 @@
-import "server-only";
-
 import { cookies } from "next/headers";
 import { getBackendUrl } from "@/lib/auth";
 
-export async function proxyAdminImageUpload(
-  request: Request,
-  upstreamPath: string,
-) {
+/** Asks the backend for a one-time form to upload an image straight to S3. */
+export async function POST(request: Request) {
   const token = (await cookies()).get("jwt")?.value;
   if (!token) {
     return Response.json({ message: "Authentication required" }, { status: 401 });
   }
 
-  let formData: FormData;
+  let body: unknown;
   try {
-    formData = await request.formData();
+    body = await request.json();
   } catch {
-    return Response.json({ message: "Invalid upload data" }, { status: 400 });
+    return Response.json({ message: "Invalid request data" }, { status: 400 });
   }
 
   try {
-    const upstream = await fetch(`${getBackendUrl()}${upstreamPath}`, {
+    const upstream = await fetch(`${getBackendUrl()}/api/uploads/form`, {
       method: "POST",
       headers: {
+        "Content-Type": "application/json",
         cookie: `jwt=${token}`,
       },
-      body: formData,
+      body: JSON.stringify(body),
       cache: "no-store",
     });
 
