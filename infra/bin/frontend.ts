@@ -14,4 +14,7 @@ new FrontendStack(app, "DevlogFrontendLambda", {
   description: "DevLog site on Lambda behind CloudFront (lambda-deploy branch)",
   backendUrl,
   distributionIdParameter: "/devlog/lambda-frontend/CLOUDFRONT_DISTRIBUTION_ID",
+  domainName: "dev.iftekharpriyo.me",
+  certificateArn:
+    "arn:aws:acm:us-east-1:331721825532:certificate/0fc9d0cf-36c7-4e56-bf87-abf073665460",
 });
