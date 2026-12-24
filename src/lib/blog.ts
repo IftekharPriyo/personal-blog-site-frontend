@@ -7,6 +7,7 @@ import remarkGfm from "remark-gfm";
 import { mdxComponents } from "@/components/blog/mdx-components";
 import { rehypeArticleHeadings } from "@/lib/article-headings";
 import { getBackendUrl } from "@/lib/auth";
+import { clearCdnCache } from "@/lib/cdn";
 import type { ArticleHeading, BlogPagination, BlogPost, BlogPostMeta } from "@/types/post";
 
 interface ApiPost {
@@ -45,6 +46,18 @@ function toPostMeta(post: ApiPost): BlogPostMeta {
   };
 }
 
+/**
+ * Post data is always read fresh. Pages are cached by the CDN in front of the
+ * site instead: one shared cache, while each server copy would keep its own
+ * and only the copy that handled a save would clear it.
+ */
+const freshPostsRequest = { cache: "no-store" } as const;
+
+/** Shows an admin change to readers right away, not after the cache expires. */
+export async function refreshPostPages() {
+  await clearCdnCache();
+}
+
 async function fetchPostsPage({
   page = 1,
   limit = 10,
@@ -63,9 +76,10 @@ async function fetchPostsPage({
     params.set("featured", String(featured));
   }
 
-  const response = await fetch(`${getBackendUrl()}/api/posts?${params}`, {
-    cache: "no-store",
-  });
+  const response = await fetch(
+    `${getBackendUrl()}/api/posts?${params}`,
+    freshPostsRequest,
+  );
   if (!response.ok) throw new Error("Unable to load published posts");
 
   const data = (await response.json()) as {
@@ -97,9 +111,10 @@ export const getAllPosts = cache(async (): Promise<BlogPostMeta[]> => {
 });
 
 export const getAllTags = cache(async () => {
-  const response = await fetch(`${getBackendUrl()}/api/posts/topics`, {
-    cache: "no-store",
-  });
+  const response = await fetch(
+    `${getBackendUrl()}/api/posts/topics`,
+    freshPostsRequest,
+  );
   if (!response.ok) throw new Error("Unable to load published topics");
 
   const data = (await response.json()) as {
@@ -113,7 +128,7 @@ export const getPostBySlug = cache(
   async (slug: string): Promise<BlogPost | null> => {
     const response = await fetch(
       `${getBackendUrl()}/api/posts/${encodeURIComponent(slug)}`,
-      { cache: "no-store" },
+      freshPostsRequest,
     );
     if (response.status === 404) return null;
     if (!response.ok) throw new Error("Unable to load the published post");
