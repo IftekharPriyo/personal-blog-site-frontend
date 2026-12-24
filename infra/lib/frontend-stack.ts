@@ -110,7 +110,7 @@ export class FrontendStack extends Stack {
     };
 
     const distribution = new cloudfront.Distribution(this, "Cdn", {
-      comment: "DevLog site (lambda-deploy)",
+      comment: "DevLog site",
       httpVersion: cloudfront.HttpVersion.HTTP2_AND_3,
       domainNames: [props.domainName],
       certificate: acm.Certificate.fromCertificateArn(this, "Certificate", props.certificateArn),

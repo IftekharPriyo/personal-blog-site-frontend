@@ -11,7 +11,7 @@ const app = new App();
 
 new FrontendStack(app, "DevlogFrontendLambda", {
   env: { account: process.env.CDK_DEFAULT_ACCOUNT, region: "ap-southeast-1" },
-  description: "DevLog site on Lambda behind CloudFront (lambda-deploy branch)",
+  description: "DevLog site on Lambda behind CloudFront",
   backendUrl,
   distributionIdParameter: "/devlog/lambda-frontend/CLOUDFRONT_DISTRIBUTION_ID",
   domainName: "dev.iftekharpriyo.me",
