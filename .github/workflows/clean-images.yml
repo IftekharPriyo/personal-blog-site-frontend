@@ -1,0 +1,44 @@
+name: Clean up old images
+
+# Each deploy (site and API) stores a new container image in CDK's image
+# repository, and CDK never deletes old ones. Once a week this removes the
+# images that no deployed stack uses, after keeping them 7 days in case a
+# rollback needs them. Images a Lambda is running are never touched.
+#
+# GitHub runs scheduled workflows only from the default branch (main), so
+# this file lives there. It only needs AWS, not the code.
+on:
+  schedule:
+    - cron: "0 3 * * 0" # Sundays at 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: clean-images
+
+env:
+  AWS_REGION: ap-southeast-1
+  CDK_VERSION: 2.1152.0
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Remove unused container images
+        run: |
+          account=$(aws sts get-caller-identity --query Account --output text)
+          npx -y "aws-cdk@$CDK_VERSION" gc "aws://$account/$AWS_REGION" \
+            --unstable=gc --type=ecr --rollback-buffer-days=7 --confirm=false
