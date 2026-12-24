@@ -60,6 +60,10 @@ jobs:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
+      - name: Read the AWS account ID
+        id: account
+        run: echo "id=$(aws sts get-caller-identity --query Account --output text)" >> "$GITHUB_OUTPUT"
+
       - name: Install CDK dependencies
         working-directory: infra
         run: pnpm install --frozen-lockfile
@@ -74,3 +78,15 @@ jobs:
           url=$(node -p 'require("./cdk-outputs.json").DevlogFrontendLambda.SiteAddress')
           echo "Site address: $url"
           echo "Site address: $url" >> "$GITHUB_STEP_SUMMARY"
+
+      # Each deploy stores a new container image, and CDK never deletes old
+      # ones. This removes images that no deployed stack uses (site or API),
+      # after keeping them 7 days in case a rollback needs them. It never
+      # touches an image a Lambda is running. A failure here doesn't fail the
+      # deploy.
+      - name: Remove unused container images
+        working-directory: infra
+        continue-on-error: true
+        run: >
+          pnpm exec cdk gc aws://${{ steps.account.outputs.id }}/${{ env.AWS_REGION }}
+          --unstable=gc --type=ecr --rollback-buffer-days=7 --confirm=false
