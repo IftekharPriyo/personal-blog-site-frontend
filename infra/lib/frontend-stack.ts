@@ -1,6 +1,7 @@
 import path from "node:path";
 
 import { CfnOutput, Duration, RemovalPolicy, Stack, type StackProps } from "aws-cdk-lib";
+import * as acm from "aws-cdk-lib/aws-certificatemanager";
 import * as cloudfront from "aws-cdk-lib/aws-cloudfront";
 import * as origins from "aws-cdk-lib/aws-cloudfront-origins";
 import { Platform } from "aws-cdk-lib/aws-ecr-assets";
@@ -17,6 +18,10 @@ export interface FrontendStackProps extends StackProps {
   backendUrl: string;
   /** Where the CloudFront distribution ID is stored for clearing its cache. */
   distributionIdParameter: string;
+  /** The site's own address, such as dev.iftekharpriyo.me. */
+  domainName: string;
+  /** ACM certificate for domainName. CloudFront only accepts ones from us-east-1. */
+  certificateArn: string;
 }
 
 /** How long CloudFront keeps a page. Admin saves clear it sooner. */
@@ -107,6 +112,9 @@ export class FrontendStack extends Stack {
     const distribution = new cloudfront.Distribution(this, "Cdn", {
       comment: "DevLog site (lambda-deploy)",
       httpVersion: cloudfront.HttpVersion.HTTP2_AND_3,
+      domainNames: [props.domainName],
+      certificate: acm.Certificate.fromCertificateArn(this, "Certificate", props.certificateArn),
+      minimumProtocolVersion: cloudfront.SecurityPolicyProtocol.TLS_V1_2_2021,
       defaultBehavior: {
         origin: siteOrigin,
         viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
@@ -164,6 +172,10 @@ export class FrontendStack extends Stack {
 
     new CfnOutput(this, "SiteAddress", {
       value: `https://${distribution.distributionDomainName}`,
+    });
+    new CfnOutput(this, "DnsTarget", {
+      description: `Point ${props.domainName} here with a CNAME record`,
+      value: distribution.distributionDomainName,
     });
     new CfnOutput(this, "DistributionIdOutput", { value: distribution.distributionId });
   }
