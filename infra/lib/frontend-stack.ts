@@ -5,6 +5,8 @@ import * as acm from "aws-cdk-lib/aws-certificatemanager";
 import * as cloudfront from "aws-cdk-lib/aws-cloudfront";
 import * as origins from "aws-cdk-lib/aws-cloudfront-origins";
 import { Platform } from "aws-cdk-lib/aws-ecr-assets";
+import * as events from "aws-cdk-lib/aws-events";
+import * as targets from "aws-cdk-lib/aws-events-targets";
 import * as iam from "aws-cdk-lib/aws-iam";
 import * as lambda from "aws-cdk-lib/aws-lambda";
 import * as logs from "aws-cdk-lib/aws-logs";
@@ -169,6 +171,21 @@ export class FrontendStack extends Stack {
         resources: [`arn:aws:cloudfront::${this.account}:distribution/*`],
       }),
     );
+
+    // Calls the function every 5 minutes so one copy stays running and
+    // visitors rarely wait for a cold start. Cheaper than provisioned
+    // concurrency, but Lambda may still replace the copy now and then.
+    new events.Rule(this, "KeepWarm", {
+      description: "Keeps one copy of the function running",
+      schedule: events.Schedule.rate(Duration.minutes(5)),
+      targets: [
+        new targets.LambdaFunction(site, {
+          event: events.RuleTargetInput.fromObject({ keepWarm: true }),
+          retryAttempts: 0,
+          maxEventAge: Duration.minutes(1),
+        }),
+      ],
+    });
 
     new CfnOutput(this, "SiteAddress", {
       value: `https://${distribution.distributionDomainName}`,
