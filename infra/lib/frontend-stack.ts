@@ -24,8 +24,8 @@ export interface FrontendStackProps extends StackProps {
   certificateArn: string;
 }
 
-/** How long CloudFront keeps a page. Admin saves clear it sooner. */
-const PAGE_CACHE = Duration.minutes(5);
+/** How long CloudFront keeps a page. Admin saves and deploys clear it sooner. */
+const PAGE_CACHE = Duration.days(1);
 
 const imageFolder = path.join(import.meta.dirname, "../.image");
 
@@ -76,13 +76,13 @@ export class FrontendStack extends Stack {
     // CloudFront is the only cache for pages: the site renders them fresh,
     // and each Lambda copy would otherwise keep its own cache. Every page is
     // kept for PAGE_CACHE, even when Next.js marks it as not cacheable (a
-    // minimum TTL overrides that), and admin saves clear it.
+    // minimum TTL overrides that), and admin saves and deploys clear it.
     // Next.js returns different content for the same address depending on
     // these headers and the _rsc query parameter (full page or navigation
     // data), so they are part of the cache key. Cookies are not: public pages
     // are the same for everyone.
     const pageCache = new cloudfront.CachePolicy(this, "PageCache", {
-      comment: "DevLog pages: 5 minutes, cleared on admin saves",
+      comment: "DevLog pages: 1 day, cleared on admin saves and deploys",
       minTtl: PAGE_CACHE,
       defaultTtl: PAGE_CACHE,
       maxTtl: PAGE_CACHE,
@@ -137,7 +137,11 @@ export class FrontendStack extends Stack {
 
     // Older files are kept (prune: false), so a reader who loaded a page
     // before a deploy can still fetch the scripts that page asks for.
-    new s3deploy.BucketDeployment(this, "UploadStaticFiles", {
+    // Runs on every deploy, since each build has new file names. Once the
+    // files are in place it clears CloudFront, so pages from the old build
+    // are not served for the rest of the day. It waits for the new function
+    // so CloudFront refills from the new build.
+    const staticUpload = new s3deploy.BucketDeployment(this, "UploadStaticFiles", {
       sources: [s3deploy.Source.asset(path.join(imageFolder, "app/.next/static"))],
       destinationBucket: staticFiles,
       destinationKeyPrefix: "_next/static",
@@ -145,7 +149,10 @@ export class FrontendStack extends Stack {
       cacheControl: [
         s3deploy.CacheControl.fromString("public, max-age=31536000, immutable"),
       ],
+      distribution,
+      distributionPaths: ["/*"],
     });
+    staticUpload.node.addDependency(site);
 
     new ssm.StringParameter(this, "DistributionId", {
       parameterName: props.distributionIdParameter,
