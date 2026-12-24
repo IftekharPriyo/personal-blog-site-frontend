@@ -5,6 +5,7 @@ import { Check, Link2, Share2 } from "lucide-react";
 
 interface ArticleShareProps {
   description: string;
+  heading?: string;
   title: string;
   url: string;
 }
@@ -12,9 +13,14 @@ interface ArticleShareProps {
 type CopyStatus = "idle" | "copied" | "error";
 
 const actionClassName =
-  "inline-flex h-8 items-center gap-1.5 rounded-md border border-border/70 bg-background/65 px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/35 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "text-link inline-flex min-h-11 items-center gap-1.5";
 
-export function ArticleShare({ description, title, url }: ArticleShareProps) {
+export function ArticleShare({
+  description,
+  heading = "Share this article",
+  title,
+  url,
+}: ArticleShareProps) {
   const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
   const resetTimer = useRef<number | undefined>(undefined);
 
@@ -81,27 +87,22 @@ export function ArticleShare({ description, title, url }: ArticleShareProps) {
 
   return (
     <section
-      className="mt-14 rounded-lg border border-border/70 bg-card/45 p-4 sm:flex sm:items-center sm:justify-between sm:gap-5"
+      className="text-base"
       aria-labelledby="share-article-heading"
     >
-      <div>
-        <h2 id="share-article-heading" className="text-sm font-semibold">
-          Share this article
-        </h2>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Send it to someone who might find it useful.
-        </p>
-      </div>
-      <div className="mt-4 flex flex-wrap gap-2 sm:mt-0">
+      <h2 id="share-article-heading" className="text-xl">
+        {heading}
+      </h2>
+      <div className="mt-1 flex flex-wrap gap-x-5">
         <button type="button" className={actionClassName} onClick={shareArticle}>
-          <Share2 className="size-3.5" aria-hidden="true" />
+          <Share2 className="size-4" aria-hidden="true" />
           Share
         </button>
         <button type="button" className={actionClassName} onClick={copyLink}>
           {copyStatus === "copied" ? (
-            <Check className="size-3.5 text-primary" aria-hidden="true" />
+            <Check className="size-4" aria-hidden="true" />
           ) : (
-            <Link2 className="size-3.5" aria-hidden="true" />
+            <Link2 className="size-4" aria-hidden="true" />
           )}
           <span aria-live="polite">{copyLabel}</span>
         </button>

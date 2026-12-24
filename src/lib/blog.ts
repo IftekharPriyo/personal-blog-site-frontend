@@ -5,8 +5,10 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
 import remarkGfm from "remark-gfm";
 import { mdxComponents } from "@/components/blog/mdx-components";
+import { rehypeArticleHeadings } from "@/lib/article-headings";
 import { getBackendUrl } from "@/lib/auth";
-import type { BlogPagination, BlogPost, BlogPostMeta } from "@/types/post";
+import { clearCdnCache } from "@/lib/cdn";
+import type { ArticleHeading, BlogPagination, BlogPost, BlogPostMeta } from "@/types/post";
 
 interface ApiPost {
   title: string;
@@ -44,6 +46,18 @@ function toPostMeta(post: ApiPost): BlogPostMeta {
   };
 }
 
+/**
+ * Post data is always read fresh. Pages are cached by the CDN in front of the
+ * site instead: one shared cache, while each server copy would keep its own
+ * and only the copy that handled a save would clear it.
+ */
+const freshPostsRequest = { cache: "no-store" } as const;
+
+/** Shows an admin change to readers right away, not after the cache expires. */
+export async function refreshPostPages() {
+  await clearCdnCache();
+}
+
 async function fetchPostsPage({
   page = 1,
   limit = 10,
@@ -62,9 +76,10 @@ async function fetchPostsPage({
     params.set("featured", String(featured));
   }
 
-  const response = await fetch(`${getBackendUrl()}/api/posts?${params}`, {
-    cache: "no-store",
-  });
+  const response = await fetch(
+    `${getBackendUrl()}/api/posts?${params}`,
+    freshPostsRequest,
+  );
   if (!response.ok) throw new Error("Unable to load published posts");
 
   const data = (await response.json()) as {
@@ -78,41 +93,28 @@ async function fetchPostsPage({
   };
 }
 
+// The backend rejects page sizes above 24.
+const MAX_PAGE_SIZE = 24;
+
 export const getPostsPage = cache(fetchPostsPage);
 
 export const getAllPosts = cache(async (): Promise<BlogPostMeta[]> => {
-  const firstPage = await fetchPostsPage({ page: 1, limit: 50 });
+  const firstPage = await fetchPostsPage({ page: 1, limit: MAX_PAGE_SIZE });
   const allPosts = [...firstPage.posts];
 
   for (let page = 2; page <= firstPage.pagination.totalPages; page += 1) {
-    const nextPage = await fetchPostsPage({ page, limit: 50 });
+    const nextPage = await fetchPostsPage({ page, limit: MAX_PAGE_SIZE });
     allPosts.push(...nextPage.posts);
   }
 
   return allPosts;
 });
 
-export const getFeaturedPost = cache(async () => {
-  const page = await fetchPostsPage({ page: 1, limit: 1, featured: true });
-  return page.posts[0] ?? null;
-});
-
-export const getLatestPosts = cache(async (limit = 3) => {
-  const page = await fetchPostsPage({ page: 1, limit: limit + 1 });
-  const posts = page.posts;
-  const featuredPost = await getFeaturedPost();
-  const postsWithoutFeatured = featuredPost
-    ? posts.filter((post) => post.slug !== featuredPost.slug)
-    : posts;
-  const candidates = postsWithoutFeatured.length > 0 ? postsWithoutFeatured : posts;
-
-  return candidates.slice(0, limit);
-});
-
 export const getAllTags = cache(async () => {
-  const response = await fetch(`${getBackendUrl()}/api/posts/topics`, {
-    cache: "no-store",
-  });
+  const response = await fetch(
+    `${getBackendUrl()}/api/posts/topics`,
+    freshPostsRequest,
+  );
   if (!response.ok) throw new Error("Unable to load published topics");
 
   const data = (await response.json()) as {
@@ -126,7 +128,7 @@ export const getPostBySlug = cache(
   async (slug: string): Promise<BlogPost | null> => {
     const response = await fetch(
       `${getBackendUrl()}/api/posts/${encodeURIComponent(slug)}`,
-      { cache: "no-store" },
+      freshPostsRequest,
     );
     if (response.status === 404) return null;
     if (!response.ok) throw new Error("Unable to load the published post");
@@ -134,6 +136,7 @@ export const getPostBySlug = cache(
     const data = (await response.json()) as { post: ApiPost };
     if (typeof data.post.content !== "string") return null;
 
+    const headings: ArticleHeading[] = [];
     const mdx = await compileMDX({
       source: data.post.content,
       components: mdxComponents,
@@ -141,6 +144,7 @@ export const getPostBySlug = cache(
         mdxOptions: {
           remarkPlugins: [remarkGfm],
           rehypePlugins: [
+            [rehypeArticleHeadings, { headings }],
             [
               rehypePrettyCode,
               {
@@ -153,6 +157,6 @@ export const getPostBySlug = cache(
       },
     });
 
-    return { ...toPostMeta(data.post), content: mdx.content };
+    return { ...toPostMeta(data.post), content: mdx.content, headings };
   },
 );

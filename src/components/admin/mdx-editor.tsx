@@ -21,12 +21,14 @@ import {
   LoaderCircle,
   Pencil,
   Quote,
+  StickyNote,
 } from "lucide-react";
 import { mdxComponents } from "@/components/blog/mdx-components";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { waitForImage } from "@/lib/image-readiness";
 import { cn } from "@/lib/utils";
+import { uploadImage } from "@/lib/upload-image";
 
 interface MdxEditorProps {
   defaultValue?: string;
@@ -93,33 +95,24 @@ export function MdxEditor({ defaultValue = "" }: MdxEditorProps) {
       return;
     }
 
-    const uploadData = new FormData();
-    uploadData.append("image", file);
     setIsUploadingImage(true);
 
     try {
-      const response = await fetch("/api/admin/uploads/article-image", {
-        method: "POST",
-        body: uploadData,
-      });
-      const data = (await response.json()) as { message?: string; url?: string };
+      const upload = await uploadImage(file, "article");
 
-      if (!response.ok || !data.url) {
-        setImageUploadMessage({
-          type: "error",
-          text: data.message || "Unable to upload the article image.",
-        });
+      if (!upload.ok) {
+        setImageUploadMessage({ type: "error", text: upload.message });
         return;
       }
 
       let isOptimized = true;
       try {
-        await waitForImage(data.url);
+        await waitForImage(upload.url);
       } catch {
         isOptimized = false;
       }
 
-      insertSyntax("\n\n![", `](${data.url})\n\n`, "Describe this image");
+      insertSyntax("\n\n![", `](${upload.url})\n\n`, "Describe this image");
       setImageUploadMessage({
         type: "success",
         text: isOptimized
@@ -146,6 +139,7 @@ export function MdxEditor({ defaultValue = "" }: MdxEditorProps) {
     { label: "Quote", icon: Quote, before: "> ", after: "", placeholder: "Quote" },
     { label: "Code block", icon: Code2, before: "```js\n", after: "\n```", placeholder: "const example = true;" },
     { label: "Callout", icon: Info, before: "<Callout>\n\n", after: "\n\n</Callout>", placeholder: "Important information" },
+    { label: "Margin note", icon: StickyNote, before: "<Note>\n\n", after: "\n\n</Note>", placeholder: "A short aside" },
   ];
 
   useEffect(() => {

@@ -1,0 +1,76 @@
+name: Deploy to Lambda
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - develop
+
+# Lets the job sign in to AWS with the GitHub role, without stored keys.
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-lambda
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ap-southeast-1
+  # The API on Lambda. The build needs it too: the home page and sitemap are
+  # built ahead of time.
+  BACKEND_API_URL: https://sjvdnw3y6o7rznvblaexrmmy440gteuu.lambda-url.ap-southeast-1.on.aws
+  NEXT_PUBLIC_SITE_URL: https://dev.iftekharpriyo.me
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            infra/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Build
+        run: pnpm build
+
+      - name: Prepare the Lambda image folder
+        run: sh infra/package-image.sh
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Install CDK dependencies
+        working-directory: infra
+        run: pnpm install --frozen-lockfile
+
+      - name: Deploy
+        working-directory: infra
+        run: pnpm exec cdk deploy --require-approval never --outputs-file cdk-outputs.json
+
+      - name: Show the site address
+        working-directory: infra
+        run: |
+          url=$(node -p 'require("./cdk-outputs.json").DevlogFrontendLambda.SiteAddress')
+          echo "Site address: $url"
+          echo "Site address: $url" >> "$GITHUB_STEP_SUMMARY"

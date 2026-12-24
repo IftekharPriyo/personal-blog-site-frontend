@@ -6,14 +6,14 @@ It powers the public blog, project showcase, profile/About experience, and admin
 
 ## Current Scope
 
-- Public homepage with featured/latest articles
-- Blog archive with pagination and list/grid view support
+- Public homepage with an intro, a sketch and the three newest articles
+- Blog archive with pagination
 - Blog detail pages with MDX rendering, cover images, social sharing, view count, and love count
 - Project/product showcase pages
 - About page with profile sections, tech stack, resume download, and social links
 - SEO metadata, Open Graph/Twitter cards, sitemap, robots.txt, and JSON-LD
 - Dark/light theme support
-- Animated UI details such as page transitions, typewriter titles, rotating hero label, and homepage `whoami?` mascot
+- "Field notebook" design, documented in [DESIGN.md](DESIGN.md)
 - Admin login through backend-backed HTTP-only cookie session
 - Admin dashboard overview
 - Article listing, creation, editing, publishing status, featured flag, tags, categories, and MDX content editing

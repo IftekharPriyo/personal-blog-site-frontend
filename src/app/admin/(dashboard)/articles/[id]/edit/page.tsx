@@ -16,10 +16,9 @@ export default async function EditArticlePage({ params }: EditArticlePageProps) 
   if (!article) notFound();
 
   return (
-    <div className="mx-auto max-w-6xl animate-fade-in">
+    <div className="mx-auto max-w-6xl">
       <div>
-        <p className="text-sm font-medium uppercase text-primary">Articles</p>
-        <h1 className="mt-3 text-3xl font-semibold sm:text-4xl">
+        <h1 className="text-3xl sm:text-4xl">
           Edit article
         </h1>
         <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">

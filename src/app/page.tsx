@@ -1,89 +1,54 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { FeaturedPost } from "@/components/blog/featured-post";
-import { HeroKicker } from "@/components/home/hero-kicker";
-import { PostCard } from "@/components/blog/post-card";
-import { Container } from "@/components/shared/container";
-import { TypewriterTitle } from "@/components/shared/typewriter-title";
-import { buttonVariants } from "@/components/ui/button";
-import { getFeaturedPost, getLatestPosts } from "@/lib/blog";
-import { cn } from "@/lib/utils";
+import { ArticleEntries } from "@/components/blog/article-entries";
+import { WhatIDoSketch } from "@/components/home/what-i-do-sketch";
+import { NotebookPage } from "@/components/shared/notebook-page";
 import { siteConfig } from "@/config/site";
+import { getPostsPage } from "@/lib/blog";
 
 export const metadata: Metadata = {
   alternates: { canonical: siteConfig.url },
 };
 
+const HOME_ARTICLE_LIMIT = 3;
+
 export default async function Home() {
-  const featuredPost = await getFeaturedPost();
-  const latestPosts = await getLatestPosts(3);
+  const { posts } = await getPostsPage({ page: 1, limit: HOME_ARTICLE_LIMIT });
 
   return (
-    <Container className="py-14 sm:py-16 lg:py-20">
-      <section className="max-w-3xl">
-        <HeroKicker />
-        <TypewriterTitle
-          text={"Tech doesn't have to be\ncomplicated."}
-          className="mt-5 whitespace-normal text-4xl font-semibold leading-[1.08] sm:whitespace-pre-line sm:text-5xl lg:text-6xl"
-        />
-        <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">
-          I write about software engineering, cloud, DevOps, cybersecurity, and
-          the lessons I pick up while building real projects and practical
-          solutions for society and the dev community. Simple explanations, real
-          projects, and practical lessons.
-        </p>
-      </section>
-
-      {featuredPost ? (
-        <section className="mt-16 sm:mt-20" aria-labelledby="featured-post">
-          <div className="mb-6 flex items-end justify-between gap-4">
-            <div>
-              <p className="text-sm text-primary">Featured</p>
-              <h2 id="featured-post" className="mt-1 text-2xl font-semibold sm:text-3xl">
-                Start here
-              </h2>
-            </div>
-          </div>
-          <FeaturedPost post={featuredPost} />
-        </section>
-      ) : null}
-
-      <section className="mt-16 sm:mt-20" aria-labelledby="latest-posts">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <p className="text-sm text-primary">Recently Published</p>
-            <h2 id="latest-posts" className="mt-1 text-2xl font-semibold sm:text-3xl">
-              Recent posts
-            </h2>
-          </div>
-          <Link
-            href="/blog"
-            className={cn(
-              buttonVariants({ variant: "ghost" }),
-              "hidden sm:inline-flex",
-            )}
-          >
-            See More
-            <ArrowRight aria-hidden="true" />
-          </Link>
+    <NotebookPage>
+      <header className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
+        <div>
+          <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.08]">
+            Tech doesn’t have to be{" "}
+            <mark className="highlight">complicated.</mark>
+          </h1>
+          <p className="mt-7 max-w-[52ch]">
+            I’m {siteConfig.author.name}, a software engineer studying
+            cybersecurity. This is my notebook. I write about security practices
+            and what I learn while building real projects, so it takes you
+            minutes instead of days.
+          </p>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {latestPosts.map((post) => (
-            <PostCard key={post.slug} post={post} variant="compact" />
-          ))}
-        </div>
+        <WhatIDoSketch />
+      </header>
+
+      <section className="mt-20 sm:mt-24" aria-labelledby="articles">
+        <h2 id="articles" className="notebook-heading mb-6">
+          Latest notes
+        </h2>
+        {posts.length > 0 ? (
+          <ArticleEntries posts={posts} headingLevel="h3" />
+        ) : (
+          <p>No articles yet. The first one is on its way.</p>
+        )}
         <Link
           href="/blog"
-          className={cn(
-            buttonVariants({ variant: "outline" }),
-            "mt-6 w-full sm:hidden",
-          )}
+          className="text-link mt-3 inline-flex min-h-11 items-center"
         >
-          See More
-          <ArrowRight aria-hidden="true" />
+          Browse all articles
         </Link>
       </section>
-    </Container>
+    </NotebookPage>
   );
 }
