@@ -6,7 +6,7 @@ import rehypePrettyCode from "rehype-pretty-code";
 import remarkGfm from "remark-gfm";
 import { mdxComponents } from "@/components/blog/mdx-components";
 import { rehypeArticleHeadings } from "@/lib/article-headings";
-import { getBackendUrl } from "@/lib/auth";
+import { backendFetch } from "@/lib/auth";
 import { clearCdnCache } from "@/lib/cdn";
 import type { ArticleHeading, BlogPagination, BlogPost, BlogPostMeta } from "@/types/post";
 
@@ -76,8 +76,8 @@ async function fetchPostsPage({
     params.set("featured", String(featured));
   }
 
-  const response = await fetch(
-    `${getBackendUrl()}/api/posts?${params}`,
+  const response = await backendFetch(
+    `/api/posts?${params}`,
     freshPostsRequest,
   );
   if (!response.ok) throw new Error("Unable to load published posts");
@@ -111,8 +111,8 @@ export const getAllPosts = cache(async (): Promise<BlogPostMeta[]> => {
 });
 
 export const getAllTags = cache(async () => {
-  const response = await fetch(
-    `${getBackendUrl()}/api/posts/topics`,
+  const response = await backendFetch(
+    `/api/posts/topics`,
     freshPostsRequest,
   );
   if (!response.ok) throw new Error("Unable to load published topics");
@@ -126,8 +126,8 @@ export const getAllTags = cache(async () => {
 
 export const getPostBySlug = cache(
   async (slug: string): Promise<BlogPost | null> => {
-    const response = await fetch(
-      `${getBackendUrl()}/api/posts/${encodeURIComponent(slug)}`,
+    const response = await backendFetch(
+      `/api/posts/${encodeURIComponent(slug)}`,
       freshPostsRequest,
     );
     if (response.status === 404) return null;

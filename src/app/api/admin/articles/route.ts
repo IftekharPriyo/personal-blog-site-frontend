@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { getBackendUrl } from "@/lib/auth";
+import { backendFetch } from "@/lib/auth";
 import { refreshPostPages } from "@/lib/blog";
 
 export async function POST(request: Request) {
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const upstream = await fetch(`${getBackendUrl()}/api/articles`, {
+    const upstream = await backendFetch(`/api/articles`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

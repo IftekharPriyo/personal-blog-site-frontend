@@ -21,6 +21,7 @@ env:
   # built ahead of time.
   BACKEND_API_URL: https://sjvdnw3y6o7rznvblaexrmmy440gteuu.lambda-url.ap-southeast-1.on.aws
   NEXT_PUBLIC_SITE_URL: https://dev.iftekharpriyo.me
+  ORIGIN_SECRET_PARAMETER: /devlog/lambda/ORIGIN_SECRET
 
 jobs:
   deploy:
@@ -45,6 +46,22 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # The build calls the API (the home page and sitemap are built ahead of
+      # time), and CDK gives the value to CloudFront and the site.
+      - name: Read the origin secret
+        run: |
+          set -euo pipefail
+          secret=$(aws ssm get-parameter --name "$ORIGIN_SECRET_PARAMETER" \
+            --with-decryption --query Parameter.Value --output text)
+          echo "::add-mask::$secret"
+          echo "ORIGIN_SECRET=$secret" >> "$GITHUB_ENV"
+
       - name: Lint
         run: pnpm lint
 
@@ -53,12 +70,6 @@ jobs:
 
       - name: Prepare the Lambda image folder
         run: sh infra/package-image.sh
-
-      - name: Sign in to AWS
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: ${{ env.AWS_REGION }}
 
       - name: Install CDK dependencies
         working-directory: infra

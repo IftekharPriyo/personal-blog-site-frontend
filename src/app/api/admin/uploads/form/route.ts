@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { getBackendUrl } from "@/lib/auth";
+import { backendFetch } from "@/lib/auth";
 
 /** Asks the backend for a one-time form to upload an image straight to S3. */
 export async function POST(request: Request) {
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const upstream = await fetch(`${getBackendUrl()}/api/uploads/form`, {
+    const upstream = await backendFetch(`/api/uploads/form`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

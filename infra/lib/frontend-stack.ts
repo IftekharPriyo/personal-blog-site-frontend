@@ -18,6 +18,11 @@ import type { Construct } from "constructs";
 export interface FrontendStackProps extends StackProps {
   /** The API's address, used by the site's server. */
   backendUrl: string;
+  /**
+   * Sent by CloudFront to the site, and by the site to the API, so neither
+   * answers requests that skip CloudFront. See src/lib/origin-secret.ts.
+   */
+  originSecret: string;
   /** Where the CloudFront distribution ID is stored for clearing its cache. */
   distributionIdParameter: string;
   /** The site's own address, such as dev.iftekharpriyo.me. */
@@ -59,14 +64,19 @@ export class FrontendStack extends Stack {
       environment: {
         BACKEND_API_URL: props.backendUrl,
         CDN_DISTRIBUTION_ID_PARAMETER: props.distributionIdParameter,
+        ORIGIN_SECRET: props.originSecret,
       },
     });
 
-    // CloudFront calls this address; it is public like the API's.
+    // CloudFront calls this address. It is public, so CloudFront adds the
+    // origin secret so the site can turn away requests without it. CloudFront
+    // replaces any header of the same name a visitor sends.
     const siteUrl = site.addFunctionUrl({
       authType: lambda.FunctionUrlAuthType.NONE,
     });
-    const siteOrigin = new origins.FunctionUrlOrigin(siteUrl);
+    const siteOrigin = new origins.FunctionUrlOrigin(siteUrl, {
+      customHeaders: { "x-origin-secret": props.originSecret },
+    });
 
     const staticFiles = new s3.Bucket(this, "StaticFiles", {
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,

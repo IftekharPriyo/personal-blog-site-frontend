@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { getBackendUrl } from "@/lib/auth";
+import { backendFetch } from "@/lib/auth";
 import { getOrCreateReaderId, withReaderCookie } from "@/lib/reader-cookie";
 
 interface RouteContext {
@@ -13,14 +13,14 @@ async function proxyLoveRequest(
 ) {
   const visitorId = getOrCreateReaderId(request);
   const { slug } = await context.params;
-  const endpoint = `${getBackendUrl()}/api/posts/${encodeURIComponent(slug)}/love`;
+  const endpoint = `/api/posts/${encodeURIComponent(slug)}/love`;
   const url =
     method === "GET"
       ? `${endpoint}?${new URLSearchParams({ visitorId })}`
       : endpoint;
 
   try {
-    const upstream = await fetch(url, {
+    const upstream = await backendFetch(url, {
       method,
       headers: method === "GET" ? undefined : { "Content-Type": "application/json" },
       body: method === "GET" ? undefined : JSON.stringify({ visitorId }),

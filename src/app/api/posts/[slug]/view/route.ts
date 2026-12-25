@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { getBackendUrl } from "@/lib/auth";
+import { backendFetch } from "@/lib/auth";
 import { getOrCreateReaderId, withReaderCookie } from "@/lib/reader-cookie";
 
 interface RouteContext {
@@ -11,8 +11,8 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
   const { slug } = await params;
 
   try {
-    const upstream = await fetch(
-      `${getBackendUrl()}/api/posts/${encodeURIComponent(slug)}/view`,
+    const upstream = await backendFetch(
+      `/api/posts/${encodeURIComponent(slug)}/view`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },

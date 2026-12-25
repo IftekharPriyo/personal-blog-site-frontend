@@ -1,6 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { getBackendUrl } from "@/lib/auth";
+import { backendFetch } from "@/lib/auth";
 import type { AdminArticle, AdminOption } from "@/types/admin";
 
 interface ArticleOptionsResponse {
@@ -12,7 +12,7 @@ async function articleRequest(path = "") {
   const token = (await cookies()).get("jwt")?.value;
   if (!token) return null;
 
-  return fetch(`${getBackendUrl()}/api/articles${path}`, {
+  return backendFetch(`/api/articles${path}`, {
     headers: { cookie: `jwt=${token}` },
     cache: "no-store",
   });
