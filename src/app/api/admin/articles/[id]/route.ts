@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { getBackendUrl } from "@/lib/auth";
+import { backendFetch } from "@/lib/auth";
 import { refreshPostPages } from "@/lib/blog";
 
 interface RouteContext {
@@ -22,8 +22,8 @@ export async function PUT(request: Request, { params }: RouteContext) {
   const { id } = await params;
 
   try {
-    const upstream = await fetch(
-      `${getBackendUrl()}/api/articles/${encodeURIComponent(id)}`,
+    const upstream = await backendFetch(
+      `/api/articles/${encodeURIComponent(id)}`,
       {
         method: "PUT",
         headers: {

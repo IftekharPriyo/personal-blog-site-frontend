@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { getBackendUrl } from "@/lib/auth";
+import { backendFetch } from "@/lib/auth";
 
 export async function POST(request: Request) {
   let credentials: unknown;
@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const upstream = await fetch(`${getBackendUrl()}/api/auth/login`, {
+    const upstream = await backendFetch(`/api/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(credentials),
